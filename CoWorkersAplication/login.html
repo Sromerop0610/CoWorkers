@@ -34,36 +34,35 @@
             <fieldset>
                 <legend>Datos de acceso</legend>
 
-                <label for="login-identifier">Nombre de usuario o correo electrónico</label>
+                <label for="login-username">Nombre de usuario</label>
                 <input
                         type="text"
-                        id="login-identifier"
-                        name="identifier"
+                        id="login-username"
+                        name="username"
                         autocomplete="username"
                         required
+                        minlength="3"
+                        maxlength="20"
+                        aria-describedby="login-username-error"
                 >
-                <p id="identifier-error" role="alert"></p>
+                <p id="login-username-error" role="alert"></p>
 
-                <label for="login-password">Contraseña</label>
+                <label for="login-email">Correo electrónico</label>
                 <input
-                        type="password"
-                        id="login-password"
-                        name="password"
-                        autocomplete="current-password"
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        autocomplete="email"
                         required
+                        aria-describedby="login-email-error"
                 >
-                <p id="login-password-error" role="alert"></p>
-
-                <label>
-                    <input type="checkbox" id="show-password">
-                    Mostrar contraseña
-                </label>
+                <p id="login-email-error" role="alert"></p>
 
             </fieldset>
 
-            <p id="login-error" role="alert"></p>
+            <p id="login-error" role="status" aria-live="polite"></p>
 
-            <button type="submit">Iniciar sesión</button>
+            <button type="submit">Acceder</button>
 
         </form>
 
@@ -79,7 +78,7 @@
     <p>&copy; 2026 CO-WORKERS. Todos los derechos reservados.</p>
 </footer>
 
-<script type="module" src="js/login.js"></script>
+<script type="module" src="js/validacion.js"></script>
 
 </body>
 </html>

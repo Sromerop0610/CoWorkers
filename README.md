@@ -190,14 +190,14 @@ El siguiente backlog recoge el estado de las funcionalidades planteadas inicialm
 
 ## 3.2. Funcionalidades pendientes
 
-- [ ] F05 — Feed completo de publicaciones de la comunidad.
-- [ ] F06 — Visualización completa de publicaciones y sus detalles.
+- [x] F05 — Feed completo de publicaciones de la comunidad.
+- [x] F06 — Visualización completa de publicaciones y sus detalles.
 - [ ] F08 — Descubrimiento de proyectos.
 - [ ] F09 — Interacción con publicaciones.
 - [ ] F10 — Mensajería.
 - [ ] F11 — Notificaciones.
 - [ ] F12 — Configuración.
-- [ ] Implementar la persistencia de los datos introducidos en los formularios mediante `localStorage`.
+- [x] Sustituir `localStorage` por persistencia remota de usuarios y publicaciones con json-server.
 - [ ] Recuperar automáticamente los valores guardados cuando el usuario vuelva a acceder al formulario.
 
 ---
@@ -280,3 +280,52 @@ La aplicación utiliza una API REST local basada en json-server. Desde la carpet
 3. En otra terminal, sirve la carpeta `CoWorkersAplication` con Live Server y abre `index.html`. La web necesita servirse por HTTP; no la abras directamente con `file://`.
 
 La API guarda sus datos en `db.json` y ofrece las colecciones `/usuarios`, `/publicaciones` y `/mensajes`. Las operaciones de lectura y escritura de la aplicación pasan por `CoWorkersAplication/js/almacen.js`. json-server genera los identificadores al crear registros.
+
+# 7. Hito 3
+
+En este hito, CO-WORKERS pasa a leer y guardar usuarios y publicaciones en la API local de json-server. También se han añadido búsqueda, filtro por categoría y ordenación en el feed.
+
+### Backlog actualizado
+
+- [x] F05 y F06: cargar el feed y el detalle de publicaciones desde la API.
+- [x] Buscar publicaciones mientras se escribe, filtrar por categoría y ordenar por fecha o popularidad en el servidor.
+- [x] Mostrar estados de carga, lista vacía y errores de lectura/escritura.
+- [x] Cargar la ayuda de la aplicación desde `ayuda.txt` con `response.text()`.
+- [x] Simular el inicio y cierre de sesión usando usuario, correo y `sessionStorage`.
+- [ ] Mensajería, notificaciones e interacciones completas.
+
+### Ventajas e inconvenientes de la carga asíncrona
+
+La API permite que los datos se mantengan en un solo lugar y que los cambios aparezcan sin modificar el código de la interfaz. Además, las peticiones no bloquean la página mientras se espera la respuesta. A cambio, la aplicación depende de que json-server esté activo y debe contemplar esperas, errores de red y listas vacías. Con datos escritos directamente en el JavaScript, la primera versión era más sencilla y funcionaba sin servidor, pero no podía persistir los cambios ni compartirlos entre vistas de forma centralizada.
+
+### Por qué `fetch` con `async/await`
+
+He elegido `fetch` porque ya devuelve promesas y funciona directamente en el navegador; `async/await` deja claro el orden de cada operación y permite capturar errores con `try/catch`. `XMLHttpRequest` requiere más configuración y callbacks. La alternativa `fetch(...).then(...)` también es válida, pero encadenar `then` resulta menos directo cuando hay varios pasos dependientes.
+
+En `main.js`, el feed construye los criterios y espera al resultado de `almacen.js`:
+
+```js
+const parametros = parametrosDeBusqueda();
+const resultados = await obtenerTodos("publicaciones", parametros);
+mostrarPublicaciones(resultados, usuarios);
+```
+
+`almacen.js` indica el método, comprueba `response.ok` y usa `response.status` al generar errores; no los oculta.
+
+### Inicio de sesión simulado y seguridad
+
+El inicio de sesión lo empecé en el Hito 2 porque pensaba que era necesario para probar el perfil. En aquella versión pedía contraseña y guardaba un hash. Para este hito lo he sustituido por la comprobación conjunta del nombre de usuario y el correo que ya están en la API; no se solicita ni se guarda una contraseña. La sesión simulada conserva el identificador y el nombre en `sessionStorage`, actualiza la cabecera y permite acceder a acciones de la interfaz.
+
+Esto solo simula el flujo en el navegador: una persona puede modificar `sessionStorage`, saltarse la interfaz y enviar peticiones directamente a json-server. No constituye autenticación ni protege los datos. En una aplicación real, el servidor validaría las credenciales, guardaría contraseñas con un hash seguro y comprobaría los permisos en cada operación; la comunicación también usaría HTTPS.
+
+### Búsqueda y peticiones de datos
+
+El buscador se empezó como una prueba en una sesión de Marea y filtraba los resultados en el navegador. Ahora el texto, la categoría y el orden viajan juntos en la URL y json-server los resuelve. Por ejemplo, el feed puede pedir:
+
+```text
+GET http://localhost:3000/publicaciones?q=proyecto&categoria=Desarrollo+web&_sort=fecha&_order=desc
+```
+
+En un `GET` los criterios van en la URL y no hay cuerpo. La respuesta es JSON (una lista de publicaciones) y se lee con `response.json()`. Al crear una publicación, la URL es `/publicaciones`; el cuerpo viaja como JSON con la cabecera `Content-Type: application/json`, por ejemplo `{"usuarioId":1,"title":"Idea nueva","categoria":"idea","content":"...","fecha":"2026-12-08T10:00:00.000Z","likes":0}`. json-server responde con el objeto creado en JSON e incorpora su `id`.
+
+La ayuda sigue otro formato: `fetch("./ayuda.txt", { method: "GET" })` obtiene texto plano y la interfaz lo muestra con `await respuesta.text()`, no con `response.json()`.

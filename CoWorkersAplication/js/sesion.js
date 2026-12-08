@@ -20,6 +20,43 @@ export function obtenerUsuarioActivo() {
     return JSON.parse(datos);
 }
 
+export function actualizarCabecera() {
+    const cabecera = document.querySelector(".header");
+    const controlOriginal = cabecera?.querySelector(".header-button");
+
+    if (!cabecera || !controlOriginal) return;
+
+    let control = controlOriginal;
+    if (control.tagName !== "BUTTON") {
+        control = document.createElement("button");
+        control.className = controlOriginal.className;
+        controlOriginal.replaceWith(control);
+    }
+    control.type = "button";
+
+    let nombreUsuario = cabecera.querySelector("#active-user-name");
+    if (!nombreUsuario) {
+        nombreUsuario = document.createElement("span");
+        nombreUsuario.id = "active-user-name";
+        control.before(nombreUsuario);
+    }
+
+    const usuarioActivo = obtenerUsuarioActivo();
+    if (usuarioActivo) {
+        nombreUsuario.textContent = `Hola, ${usuarioActivo.username}`;
+        control.textContent = "Cerrar sesión";
+        control.setAttribute("aria-label", "Cerrar sesión");
+        control.onclick = () => cerrarSesion();
+    } else {
+        nombreUsuario.textContent = "";
+        control.textContent = "Iniciar sesión";
+        control.setAttribute("aria-label", "Iniciar sesión");
+        control.onclick = () => {
+            window.location.href = "login.html";
+        };
+    }
+}
+
 // Comprobar si hay una sesión iniciada.
 export function haySesionIniciada() {
     return obtenerUsuarioActivo() !== null;
@@ -28,6 +65,7 @@ export function haySesionIniciada() {
 // Cerrar la sesión actual.
 export function cerrarSesion() {
     sessionStorage.removeItem(CLAVE_SESION);
+    actualizarCabecera();
 }
 
 // ------------------------------------
@@ -35,6 +73,7 @@ export function cerrarSesion() {
 // ------------------------------------
 
 const botonEliminar = document.querySelector("#delete-account-button");
+actualizarCabecera();
 
 if (botonEliminar) {
     const usuarioActivo = obtenerUsuarioActivo();

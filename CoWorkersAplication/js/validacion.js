@@ -8,9 +8,114 @@ import {
 
 import {
     obtenerUsuarioActivo,
-    cerrarSesion
+    cerrarSesion,
+    actualizarCabecera
 } from "./sesion.js";
 
+// ------------------------------------
+// ACCESO SIMULADO
+// ------------------------------------
+
+const formularioLogin = document.querySelector("#login-form");
+
+if (formularioLogin) {
+    const campoUsuarioLogin = document.querySelector("#login-username");
+    const campoCorreoLogin = document.querySelector("#login-email");
+    const estadoLogin = document.querySelector("#login-error");
+    const camposLogin = [campoUsuarioLogin, campoCorreoLogin];
+    const camposLoginTocados = new Set();
+
+    function validarCampoLogin(campo) {
+        const valor = campo.value.trim();
+
+        if (!valor) {
+            return "Este campo es obligatorio.";
+        }
+
+        if (campo.id === "login-username") {
+            if (valor.length < 3 || valor.length > 20) {
+                return "El nombre de usuario debe tener entre 3 y 20 caracteres.";
+            }
+        }
+
+        if (campo.id === "login-email" &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+            return "Introduce un correo electrónico válido.";
+        }
+
+        return "";
+    }
+
+    function mostrarErrorLogin(campo) {
+        const mensaje = validarCampoLogin(campo);
+        document.querySelector(`#${campo.id}-error`).textContent = mensaje;
+        campo.setAttribute("aria-invalid", mensaje ? "true" : "false");
+        return mensaje;
+    }
+
+    camposLogin.forEach(campo => {
+        campo.addEventListener("blur", () => {
+            camposLoginTocados.add(campo);
+            mostrarErrorLogin(campo);
+        });
+
+        campo.addEventListener("input", () => {
+            if (camposLoginTocados.has(campo)) {
+                mostrarErrorLogin(campo);
+            }
+        });
+    });
+
+    formularioLogin.addEventListener("submit", async evento => {
+        evento.preventDefault();
+        estadoLogin.textContent = "";
+
+        let primerCampoIncorrecto = null;
+        camposLogin.forEach(campo => {
+            camposLoginTocados.add(campo);
+            if (mostrarErrorLogin(campo) && !primerCampoIncorrecto) {
+                primerCampoIncorrecto = campo;
+            }
+        });
+
+        if (primerCampoIncorrecto) {
+            primerCampoIncorrecto.focus();
+            return;
+        }
+
+        const parametros = new URLSearchParams({
+            username: campoUsuarioLogin.value.trim().toLowerCase(),
+            email: campoCorreoLogin.value.trim().toLowerCase()
+        });
+        estadoLogin.textContent = "Comprobando los datos...";
+
+        try {
+            const usuarios = await obtenerTodos("usuarios", parametros);
+
+            if (usuarios.length === 0) {
+                estadoLogin.textContent =
+                    "No existe una cuenta con ese nombre y correo.";
+                return;
+            }
+
+            const usuarioActivo = {
+                id: usuarios[0].id,
+                username: usuarios[0].username,
+                email: usuarios[0].email
+            };
+            sessionStorage.setItem(
+                "usuarioActivo",
+                JSON.stringify(usuarioActivo)
+            );
+            actualizarCabecera();
+            estadoLogin.textContent = `Sesión iniciada como ${usuarioActivo.username}.`;
+        } catch (error) {
+            console.error("No se pudo comprobar el acceso:", error);
+            estadoLogin.textContent =
+                "No se pudo conectar con el servidor. Inténtalo de nuevo.";
+        }
+    });
+}
 
 // ------------------------------------
 // FORMULARIO DE REGISTRO Y EDICIÓN
@@ -24,8 +129,6 @@ if (formularioRegistro) {
     const campoCorreo = document.querySelector("#email");
     const campoPrefijo = document.querySelector("#phone-prefix");
     const campoTelefono = document.querySelector("#phone");
-    const campoPassword = document.querySelector("#password");
-    const campoConfirmacion = document.querySelector("#confirm-password");
     const campoFecha = document.querySelector("#birthdate");
     const campoCondiciones = document.querySelector("#terms");
 
@@ -59,8 +162,6 @@ if (formularioRegistro) {
 
     const modoEdicion = usuarioEnEdicion !== null;
 
-    const campoPasswordContenedor = document.querySelector("#password-field");
-    const campoConfirmacionContenedor = document.querySelector("#confirm-password-field");
     const campoCondicionesContenedor = document.querySelector("#terms-field");
 
     const titulo = document.querySelector("#register-title");
@@ -85,12 +186,8 @@ if (formularioRegistro) {
         campoTelefono.value = usuarioEnEdicion.phone || "";
         campoFecha.value = usuarioEnEdicion.birthdate;
 
-        campoPasswordContenedor.hidden = true;
-        campoConfirmacionContenedor.hidden = true;
         campoCondicionesContenedor.hidden = true;
 
-        campoPassword.required = false;
-        campoConfirmacion.required = false;
         campoCondiciones.required = false;
 
         pieFormulario.hidden = true;
@@ -105,11 +202,7 @@ if (formularioRegistro) {
     ];
 
     if (!modoEdicion) {
-        camposRegistro.push(
-            campoPassword,
-            campoConfirmacion,
-            campoCondiciones
-        );
+        camposRegistro.push(campoCondiciones);
     }
 
     const camposTocados = new Set();
@@ -123,39 +216,6 @@ if (formularioRegistro) {
     const dia = String(hoy.getDate()).padStart(2, "0");
 
     campoFecha.max = `${anio}-${mes}-${dia}`;
-
-
-    // Preparar la contraseña para no guardarla en texto plano.
-    async function generarHashContrasena(contrasena) {
-
-        const sal = crypto.getRandomValues(new Uint8Array(16));
-
-        const clave = await crypto.subtle.importKey(
-            "raw",
-            new TextEncoder().encode(contrasena),
-            "PBKDF2",
-            false,
-            ["deriveBits"]
-        );
-
-        const resultado = await crypto.subtle.deriveBits(
-            {
-                name: "PBKDF2",
-                salt: sal,
-                iterations: 100000,
-                hash: "SHA-256"
-            },
-            clave,
-            256
-        );
-
-        return {
-            passwordSalt: btoa(String.fromCharCode(...sal)),
-            passwordHash: btoa(
-                String.fromCharCode(...new Uint8Array(resultado))
-            )
-        };
-    }
 
 
     // Validar los campos del formulario.
@@ -198,32 +258,6 @@ if (formularioRegistro) {
 
             if (!formatoTelefono.test(valor)) {
                 return "El teléfono debe tener exactamente 9 números.";
-            }
-        }
-
-        // Contraseña.
-        if (campo.id === "password" && valor) {
-
-            if (valor.length < campo.minLength) {
-                return `La contraseña debe tener al menos ${campo.minLength} caracteres.`;
-            }
-
-            if (!/[A-Z]/.test(valor)) {
-                return "La contraseña debe contener al menos una mayúscula.";
-            }
-
-            if (!/[0-9]/.test(valor)) {
-                return "La contraseña debe contener al menos un número.";
-            }
-        }
-
-        // Confirmación de contraseña.
-        if (campo.id === "confirm-password" && valor) {
-
-            const password = campoPassword.value;
-
-            if (valor !== password) {
-                return "Las contraseñas no coinciden.";
             }
         }
 
@@ -287,14 +321,6 @@ if (formularioRegistro) {
 
             if (camposTocados.has(campo)) {
                 mostrarErrorRegistro(campo);
-            }
-
-            // Si cambia la contraseña, comprobar su confirmación.
-            if (campo.id === "password") {
-
-                if (camposTocados.has(campoConfirmacion)) {
-                    mostrarErrorRegistro(campoConfirmacion);
-                }
             }
         });
 
@@ -432,21 +458,15 @@ if (formularioRegistro) {
         }
 
 
-        // MODO REGISTRO: preparar y guardar la contraseña.
+        // MODO REGISTRO: guardar la cuenta sin almacenar contraseñas.
         estadoRegistro.textContent = "Guardando la cuenta...";
 
         try {
-
-            const password = campoPassword.value;
-            const datosContrasena = await generarHashContrasena(password);
-
             const nuevoUsuario = {
                 username,
                 email,
                 phonePrefix,
                 phone,
-                passwordHash: datosContrasena.passwordHash,
-                passwordSalt: datosContrasena.passwordSalt,
                 birthdate
             };
 
