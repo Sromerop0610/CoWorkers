@@ -169,3 +169,23 @@ export function mostrarDetallePublicacion(publicacion, usuario) {
         imagen.hidden = true;
     }
 }
+
+
+export function buscarPublicaciones(texto, categoria, orden = "fecha-desc") {
+    const parametros = new URLSearchParams();
+    const textoBusqueda = texto.trim();
+
+    if (textoBusqueda) {
+        parametros.set("q", textoBusqueda);
+    }
+
+    if (categoria) {
+        parametros.set("categoria", categoria);
+    }
+
+    const [campo, direccion] = orden.split("-");
+    parametros.set("_sort", campo);
+    parametros.set("_order", direccion);
+
+    return parametros;
+}

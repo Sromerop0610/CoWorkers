@@ -759,11 +759,12 @@ if (formularioPublicacion) {
                 const nuevaPublicacion = {
                     usuarioId: usuarioPublicacion.id,
                     title: titulo.value.trim(),
-                    category: categoria.value,
+                    categoria: categoria.value,
                     content: contenido.value.trim(),
                     image: imagenBase64,
                     visibility: visibilidad ? visibilidad.value : "",
-                    fechaCreacion: new Date().toISOString()
+                    fecha: new Date().toISOString(),
+                    likes: 0
                 };
 
                 // Guardar la publicación.

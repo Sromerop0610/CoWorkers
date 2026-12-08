@@ -14,8 +14,9 @@
 <header class="header">
     <a href="index.html" class="logo">CO-WORKERS</a>
 
-    <form class="search">
-        <input type="search" placeholder="Buscar">
+    <form class="search" role="search">
+        <label class="visually-hidden" for="feed-search">Buscar publicaciones</label>
+        <input type="search" id="feed-search" name="q" placeholder="Buscar">
     </form>
 
     <button class="header-button" aria-label="Opciones de usuario"></button>
@@ -55,6 +56,19 @@
             <a href="#">Proyectos</a>
         </nav>
 
+        <section class="feed-controls" aria-label="Filtros y orden de publicaciones">
+            <label for="filter-category">Categoría</label>
+            <select id="filter-category">
+                <option value="">Todas las categorías</option>
+            </select>
+
+            <label for="sort-posts">Ordenar por</label>
+            <select id="sort-posts">
+                <option value="fecha-desc">Más recientes</option>
+                <option value="fecha-asc">Más antiguas</option>
+                <option value="likes-desc">Más populares</option>
+            </select>
+        </section>
 
         <!-- PUBLICACIONES -->
 

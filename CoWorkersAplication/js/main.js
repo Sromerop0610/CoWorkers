@@ -1,99 +1,214 @@
-
-import { obtenerTodos, obtenerTodasLasPublicaciones } from "./almacen.js";
-import { mostrarPublicaciones, mostrarDetallePublicacion } from "./ui.js";
-
-const estadoPublicaciones = document.querySelector("#posts-status");
-if (estadoPublicaciones) {
-    estadoPublicaciones.textContent = "Cargando publicaciones...";
-}
-
-let usuarios = [];
-let publicaciones = [];
-let apiDisponible = true;
-
-try {
-    [usuarios, publicaciones] = await Promise.all([
-        obtenerTodos(),
-        obtenerTodasLasPublicaciones()
-    ]);
-} catch (error) {
-    apiDisponible = false;
-    console.error("No se pudieron cargar los datos de la API:", error);
-}
+import {
+    obtenerTodos,
+    obtenerPorId
+} from "./almacen.js";
+import {
+    mostrarPublicaciones,
+    mostrarDetallePublicacion,
+    buscarPublicaciones,
+    mostrarMensaje,
+} from "./ui.js";
 
 const pagina = window.location.pathname;
+const contenedorPublicaciones = document.querySelector("#posts-container");
+const formularioBusqueda = document.querySelector(".search");
+const campoBusqueda = document.querySelector("#feed-search");
+const filtroCategoria = document.querySelector("#filter-category");
+const ordenPublicaciones = document.querySelector("#sort-posts");
+let usuarios = [];
+let publicaciones = [];
+let solicitudActual = 0;
+let temporizadorBusqueda;
+let controlesBusquedaActivados = false;
 
-if (!apiDisponible && pagina.endsWith("post.html")) {
-    const titulo = document.querySelector("#post-title");
-    const contenido = document.querySelector("#post-detail .post-description p");
-    if (titulo) titulo.textContent = "API no disponible";
-    if (contenido) contenido.textContent =
-        "Comprueba que has ejecutado npm run api e inténtalo de nuevo.";
-} else if (!apiDisponible) {
-    const contenedor = document.querySelector("#posts-container");
-    if (contenedor) {
-        const titulo = contenedor.querySelector("#posts-title");
-        contenedor.replaceChildren(...(titulo ? [titulo] : []));
-        const mensaje = document.createElement("p");
-        mensaje.textContent =
-            "No se pudo conectar con la API. Comprueba que has ejecutado npm run api.";
-        contenedor.appendChild(mensaje);
-    }
-} else if (pagina.endsWith("post.html")) {
-    cargarDetallePublicacion();
-} else {
-    mostrarPublicaciones(publicaciones, usuarios);
+if (pagina.endsWith("post.html")) {
+    await cargarDetallePublicacion();
+} else if (contenedorPublicaciones) {
+    await iniciarFeed();
 }
 
 mostrarAyuda();
 
-async function mostrarAyuda() {
-    const ayuda = document.querySelector("#help-content");
-    if (!ayuda) return;
+async function iniciarFeed() {
+    mostrarEstadoLista("Cargando publicaciones...");
 
-    ayuda.textContent = "Cargando ayuda...";
     try {
-        const respuesta = await fetch("./ayuda.txt", { method: "GET" });
-        if (!respuesta.ok) {
-            throw new Error(`Error ${respuesta.status} al cargar la ayuda.`);
-        }
-        ayuda.textContent = await respuesta.text();
+        const parametros = parametrosDeBusqueda();
+        [usuarios, publicaciones] = await Promise.all([
+            obtenerTodos("usuarios"),
+            obtenerTodos("publicaciones", parametros)
+        ]);
+
+        rellenarFiltroCategorias(publicaciones);
+        mostrarPublicaciones(publicaciones, usuarios);
+        activarControlesBusqueda();
     } catch (error) {
-        console.error("No se pudo cargar el archivo de ayuda:", error);
-        ayuda.textContent = "La ayuda no está disponible en este momento.";
+        console.error("No se pudieron cargar las publicaciones:", error);
+        mostrarEstadoLista(
+            "No se pudieron cargar las publicaciones. Comprueba que la API está activa.",
+            "alert"
+        );
+        activarControlesBusqueda();
     }
 }
 
-function cargarDetallePublicacion() {
+function rellenarFiltroCategorias(lista) {
+    if (!filtroCategoria) {
+        return;
+    }
+
+    const categoriaSeleccionada = filtroCategoria.value;
+    const categorias = [...new Set(
+        lista
+            .map(publicacion => publicacion.categoria || publicacion.category)
+            .filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, "es"));
+
+    filtroCategoria.replaceChildren(new Option("Todas las categorías", ""));
+    categorias.forEach(categoria => {
+        filtroCategoria.add(new Option(categoria, categoria));
+    });
+
+    if (categorias.includes(categoriaSeleccionada)) {
+        filtroCategoria.value = categoriaSeleccionada;
+    }
+}
+
+function activarControlesBusqueda() {
+    if (controlesBusquedaActivados) {
+        return;
+    }
+
+    controlesBusquedaActivados = true;
+
+    if (formularioBusqueda) {
+        formularioBusqueda.addEventListener("submit", evento => {
+            evento.preventDefault();
+            cargarListado();
+        });
+    }
+
+    campoBusqueda?.addEventListener("input", () => {
+        solicitudActual++;
+        window.clearTimeout(temporizadorBusqueda);
+        temporizadorBusqueda = window.setTimeout(cargarListado, 180);
+    });
+
+    filtroCategoria?.addEventListener("change", cargarListado);
+    ordenPublicaciones?.addEventListener("change", cargarListado);
+}
+
+function parametrosDeBusqueda() {
+    return buscarPublicaciones(
+        campoBusqueda?.value || "",
+        filtroCategoria?.value || "",
+        ordenPublicaciones?.value || "fecha-desc"
+    );
+}
+
+async function cargarListado() {
+    const idSolicitud = ++solicitudActual;
+    mostrarEstadoLista("Cargando publicaciones...");
+
+    try {
+        if (usuarios.length === 0) {
+            usuarios = await obtenerTodos("usuarios");
+        }
+
+        const resultados = await obtenerTodos(
+            "publicaciones",
+            parametrosDeBusqueda()
+        );
+
+        if (idSolicitud !== solicitudActual) {
+            return;
+        }
+
+        mostrarPublicaciones(resultados, usuarios);
+    } catch (error) {
+        if (idSolicitud !== solicitudActual) {
+            return;
+        }
+
+        console.error("No se pudo actualizar la búsqueda:", error);
+        mostrarEstadoLista(
+            "No se pudieron buscar las publicaciones. Inténtalo de nuevo.",
+            "alert"
+        );
+    }
+}
+
+function mostrarEstadoLista(texto, rol = "status") {
+    if (!contenedorPublicaciones) {
+        return;
+    }
+
+    const titulo = contenedorPublicaciones.querySelector("#posts-title");
+    contenedorPublicaciones.replaceChildren(...(titulo ? [titulo] : []));
+    mostrarMensaje(texto, contenedorPublicaciones, rol);
+}
+
+async function cargarDetallePublicacion() {
     const parametros = new URLSearchParams(window.location.search);
-    const id = Number(parametros.get("id"));
+    const id = parametros.get("id");
 
-    const publicacion = publicaciones.find(post => post.id === id);
+    try {
+        const [publicacion, listaUsuarios] = await Promise.all([
+            obtenerPorId("publicaciones", id),
+            obtenerTodos("usuarios")
+        ]);
+        const usuario = listaUsuarios.find(
+            elemento => elemento.id === publicacion.usuarioId
+        );
 
-    if (!publicacion) {
-        mostrarError();
-        return;
+        if (!usuario) {
+            mostrarError("No se ha encontrado el autor de la publicación.");
+            return;
+        }
+
+        mostrarDetallePublicacion(publicacion, usuario);
+    } catch (error) {
+        console.error("No se pudo cargar el detalle:", error);
+        mostrarError(
+            error.message.includes("404")
+                ? "La publicación que buscas no existe."
+                : "No se pudo conectar con la API. Inténtalo de nuevo."
+        );
     }
-
-    const usuario = usuarios.find(user => user.id === publicacion.usuarioId);
-
-    if (!usuario) {
-        mostrarError();
-        return;
-    }
-
-    mostrarDetallePublicacion(publicacion, usuario);
 }
 
-function mostrarError() {
+function mostrarError(mensaje) {
     const titulo = document.querySelector("#post-title");
     const contenido = document.querySelector("#post-detail .post-description p");
 
     if (titulo) {
-        titulo.textContent = "Publicación no encontrada";
+        titulo.textContent = "No se pudo mostrar la publicación";
     }
 
     if (contenido) {
-        contenido.textContent = "La publicación que buscas no existe.";
+        contenido.textContent = mensaje;
+    }
+}
+
+async function mostrarAyuda() {
+    const ayuda = document.querySelector("#help-content");
+
+    if (!ayuda) {
+        return;
+    }
+
+    ayuda.textContent = "Cargando ayuda...";
+
+    try {
+        const respuesta = await fetch("./ayuda.txt", { method: "GET" });
+
+        if (!respuesta.ok) {
+            throw new Error(`Error ${respuesta.status} al cargar la ayuda.`);
+        }
+
+        ayuda.textContent = await respuesta.text();
+    } catch (error) {
+        console.error("No se pudo cargar el archivo de ayuda:", error);
+        ayuda.textContent = "La ayuda no está disponible en este momento.";
     }
 }
