@@ -1,64 +1,102 @@
-const API_URL = "http://localhost:3000";
+const URL_API = "http://localhost:3000";
 
-async function solicitar(ruta, opciones = {}) {
-    const respuesta = await fetch(`${API_URL}${ruta}`, {
-        headers: {
-            "Content-Type": "application/json",
-            ...opciones.headers
-        },
-        ...opciones
-    });
+function urlDeColeccion(coleccion, parametros) {
+    const url = new URL(`${URL_API}/${coleccion}`);
 
+    if (parametros) {
+        const consulta = parametros instanceof URLSearchParams
+            ? parametros
+            : new URLSearchParams(parametros);
+
+        consulta.forEach((valor, clave) => url.searchParams.set(clave, valor));
+    }
+
+    return url.toString();
+}
+
+function comprobarRespuesta(respuesta, operacion, coleccion) {
     if (!respuesta.ok) {
-        const detalle = await respuesta.text();
         throw new Error(
-            `Error ${respuesta.status} en la API: ${detalle || respuesta.statusText}`
+            `Error ${respuesta.status} al ${operacion} en ${coleccion}.`
         );
     }
+}
 
-    if (respuesta.status === 204) {
-        return null;
-    }
+// GET: devuelve todos los elementos de una colección.
+export async function obtenerTodos(coleccion = "usuarios", parametros) {
+    const respuesta = await fetch(urlDeColeccion(coleccion, parametros), {
+        method: "GET"
+    });
 
+    comprobarRespuesta(respuesta, "consultar", coleccion);
     return respuesta.json();
 }
 
-async function obtenerColeccion(coleccion) {
-    return solicitar(`/${coleccion}`);
-}
+// GET: devuelve un elemento por identificador.
+export async function obtenerPorId(coleccion, id) {
+    if (id === undefined) {
+        id = coleccion;
+        coleccion = "usuarios";
+    }
 
-async function obtenerElemento(coleccion, id) {
     const respuesta = await fetch(
-        `${API_URL}/${coleccion}/${encodeURIComponent(id)}`
+        `${URL_API}/${coleccion}/${encodeURIComponent(id)}`,
+        { method: "GET" }
     );
 
-    if (respuesta.status === 404) {
-        return null;
-    }
-
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al consultar ${coleccion}.`);
-    }
-
+    comprobarRespuesta(respuesta, "consultar", coleccion);
     return respuesta.json();
 }
 
-async function crearElemento(coleccion, dato) {
+// POST: el servidor genera el identificador.
+export async function crear(coleccion, dato) {
+    if (dato === undefined) {
+        dato = coleccion;
+        coleccion = "usuarios";
+    }
+
     const datosSinId = { ...dato };
     delete datosSinId.id;
 
-    return solicitar(`/${coleccion}`, {
+    const respuesta = await fetch(`${URL_API}/${coleccion}`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(datosSinId)
     });
+
+    comprobarRespuesta(respuesta, "crear", coleccion);
+    return respuesta.json();
 }
 
-async function actualizarElemento(coleccion, id, nuevosDatos) {
-    const datosSinId = { ...nuevosDatos };
+// PUT: sustituye el registro completo.
+export async function actualizar(coleccion, id, dato) {
+    if (dato === undefined) {
+        dato = id;
+        id = coleccion;
+        coleccion = "usuarios";
+    }
+
+    const datosCompletos = { ...dato, id };
+    const respuesta = await fetch(
+        `${URL_API}/${coleccion}/${encodeURIComponent(id)}`,
+        {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datosCompletos)
+        }
+    );
+
+    comprobarRespuesta(respuesta, "actualizar", coleccion);
+    return respuesta.json();
+}
+
+// PATCH: modifica solo los campos enviados.
+export async function actualizarParcial(coleccion, id, cambios) {
+    const datosSinId = { ...cambios };
     delete datosSinId.id;
 
     const respuesta = await fetch(
-        `${API_URL}/${coleccion}/${encodeURIComponent(id)}`,
+        `${URL_API}/${coleccion}/${encodeURIComponent(id)}`,
         {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
@@ -66,93 +104,77 @@ async function actualizarElemento(coleccion, id, nuevosDatos) {
         }
     );
 
-    if (respuesta.status === 404) {
-        return null;
-    }
-
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al actualizar ${coleccion}.`);
-    }
-
+    comprobarRespuesta(respuesta, "actualizar parcialmente", coleccion);
     return respuesta.json();
 }
 
-async function eliminarElemento(coleccion, id) {
+// DELETE: borra un elemento y devuelve el registro eliminado.
+export async function eliminar(coleccion, id) {
+    if (id === undefined) {
+        id = coleccion;
+        coleccion = "usuarios";
+    }
+
     const respuesta = await fetch(
-        `${API_URL}/${coleccion}/${encodeURIComponent(id)}`,
+        `${URL_API}/${coleccion}/${encodeURIComponent(id)}`,
         { method: "DELETE" }
     );
 
-    if (respuesta.status === 404) {
-        return false;
+    comprobarRespuesta(respuesta, "eliminar", coleccion);
+
+    if (respuesta.status === 204) {
+        return true;
     }
 
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al eliminar de ${coleccion}.`);
-    }
-
+    await respuesta.json();
     return true;
 }
 
-// Usuarios
-export function obtenerTodos() {
-    return obtenerColeccion("usuarios");
-}
-
-export function obtenerPorId(id) {
-    return obtenerElemento("usuarios", id);
-}
-
-export function crear(dato) {
-    return crearElemento("usuarios", dato);
-}
-
-export function actualizar(id, nuevosDatos) {
-    return actualizarElemento("usuarios", id, nuevosDatos);
-}
-
-export function eliminar(id) {
-    return eliminarElemento("usuarios", id);
-}
-
-// Publicaciones
-export function obtenerTodasLasPublicaciones() {
-    return obtenerColeccion("publicaciones");
+// Adaptadores de compatibilidad para usuarios, publicaciones y mensajes.
+export function obtenerTodasLasPublicaciones(parametros) {
+    return obtenerTodos("publicaciones", parametros);
 }
 
 export function obtenerPublicacionPorId(id) {
-    return obtenerElemento("publicaciones", id);
+    return obtenerPorId("publicaciones", id);
 }
 
 export function crearPublicacion(dato) {
-    return crearElemento("publicaciones", dato);
+    return crear("publicaciones", dato);
 }
 
-export function actualizarPublicacion(id, nuevosDatos) {
-    return actualizarElemento("publicaciones", id, nuevosDatos);
+export function actualizarPublicacion(id, dato) {
+    return actualizarParcial("publicaciones", id, dato);
+}
+
+export function actualizarPublicacionParcial(id, cambios) {
+    return actualizarParcial("publicaciones", id, cambios);
 }
 
 export function eliminarPublicacion(id) {
-    return eliminarElemento("publicaciones", id);
+    return eliminar("publicaciones", id);
 }
 
-// Mensajes
-export function obtenerMensajes() {
-    return obtenerColeccion("mensajes");
+export function obtenerMensajes(parametros) {
+    return obtenerTodos("mensajes", parametros);
 }
 
 export function obtenerMensajePorId(id) {
-    return obtenerElemento("mensajes", id);
+    return obtenerPorId("mensajes", id);
 }
 
 export function crearMensaje(dato) {
-    return crearElemento("mensajes", dato);
+    return crear("mensajes", dato);
 }
 
-export function actualizarMensaje(id, nuevosDatos) {
-    return actualizarElemento("mensajes", id, nuevosDatos);
+export function actualizarMensaje(id, dato) {
+    return actualizar("mensajes", id, dato);
+}
+
+export function actualizarMensajeParcial(id, cambios) {
+    return actualizarParcial("mensajes", id, cambios);
 }
 
 export function eliminarMensaje(id) {
-    return eliminarElemento("mensajes", id);
+    return eliminar("mensajes", id);
 }

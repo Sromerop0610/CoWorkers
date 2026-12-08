@@ -1,0 +1,4 @@
+CO-WORKERS: comparte ideas, busca colaboraciones y descubre proyectos.
+
+Para publicar, inicia sesión y completa el formulario de nueva publicación.
+Puedes filtrar las publicaciones por categoría y ordenarlas desde el feed.

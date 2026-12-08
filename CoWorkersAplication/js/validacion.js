@@ -29,14 +29,32 @@ if (formularioRegistro) {
     const campoFecha = document.querySelector("#birthdate");
     const campoCondiciones = document.querySelector("#terms");
 
+    const estadoRegistro = document.createElement("p");
+    estadoRegistro.id = "register-status";
+    estadoRegistro.setAttribute("role", "status");
+    estadoRegistro.setAttribute("aria-live", "polite");
+    formularioRegistro.insertAdjacentElement("afterend", estadoRegistro);
+
     const usuarioActivo = obtenerUsuarioActivo();
-    let usuarioEnEdicion = usuarioActivo
-        ? await obtenerPorId(usuarioActivo.id)
-        : null;
+    let usuarioEnEdicion = null;
+    let errorUsuario = null;
+
+    if (usuarioActivo) {
+        try {
+            usuarioEnEdicion = await obtenerPorId(usuarioActivo.id);
+        } catch (error) {
+            errorUsuario = error;
+            console.error("No se pudo consultar la cuenta activa:", error);
+        }
+    }
 
     // Si la sesión apunta a un usuario que ya no existe, se cierra.
-    if (usuarioActivo && !usuarioEnEdicion) {
+    if (usuarioActivo && (!usuarioEnEdicion || errorUsuario?.message.includes("404"))) {
         cerrarSesion();
+    } else if (errorUsuario) {
+        estadoRegistro.textContent =
+            "No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.";
+        formularioRegistro.querySelector('button[type="submit"]').disabled = true;
     }
 
     const modoEdicion = usuarioEnEdicion !== null;
@@ -327,8 +345,10 @@ if (formularioRegistro) {
 
         try {
             usuarios = await obtenerTodos();
-        } catch {
-            alert("No se pudo conectar con la API. Comprueba que npm run api está en marcha.");
+        } catch (error) {
+            console.error("No se pudieron comprobar los usuarios:", error);
+            estadoRegistro.textContent =
+                "No se pudo consultar el servidor. Tus datos siguen en el formulario.";
             return;
         }
 
@@ -371,6 +391,7 @@ if (formularioRegistro) {
         if (modoEdicion) {
 
             const datosActualizados = {
+                ...usuarioEnEdicion,
                 username,
                 email,
                 phonePrefix,
@@ -378,13 +399,18 @@ if (formularioRegistro) {
                 birthdate
             };
 
-            const usuarioActualizado = await actualizar(
-                usuarioEnEdicion.id,
-                datosActualizados
-            );
+            estadoRegistro.textContent = "Guardando los cambios...";
 
-            if (!usuarioActualizado) {
-                alert("No se han podido guardar los cambios.");
+            let usuarioActualizado;
+            try {
+                usuarioActualizado = await actualizar(
+                    usuarioEnEdicion.id,
+                    datosActualizados
+                );
+            } catch (error) {
+                console.error("No se pudo actualizar el perfil:", error);
+                estadoRegistro.textContent =
+                    "No se pudieron guardar los cambios. Tus datos siguen en el formulario.";
                 return;
             }
 
@@ -398,7 +424,7 @@ if (formularioRegistro) {
                 })
             );
 
-            alert("Los datos de tu perfil se han actualizado correctamente.");
+            estadoRegistro.textContent = "Los datos se han actualizado correctamente.";
 
             window.location.href = "profile.html";
 
@@ -407,6 +433,8 @@ if (formularioRegistro) {
 
 
         // MODO REGISTRO: preparar y guardar la contraseña.
+        estadoRegistro.textContent = "Guardando la cuenta...";
+
         try {
 
             const password = campoPassword.value;
@@ -440,14 +468,12 @@ if (formularioRegistro) {
             }
 
             mensajeExito.textContent = "Cuenta creada correctamente.";
+            estadoRegistro.textContent = "Cuenta creada correctamente.";
 
-        } catch {
-
-            document.querySelector("#password-error").textContent =
-                "No se ha podido preparar la contraseña. Inténtalo de nuevo.";
-
-            campoPassword.setAttribute("aria-invalid", "true");
-            campoPassword.focus();
+        } catch (error) {
+            console.error("No se pudo crear la cuenta:", error);
+            estadoRegistro.textContent =
+                "No se pudo guardar la cuenta. Tus datos siguen en el formulario.";
         }
     });
 }
@@ -464,14 +490,29 @@ if (formularioPublicacion) {
     // Comprobar que hay un usuario con sesión iniciada.
     const usuarioActivoPublicacion = obtenerUsuarioActivo();
 
-    const usuarioPublicacion = usuarioActivoPublicacion
-        ? await obtenerPorId(usuarioActivoPublicacion.id)
-        : null;
+    let usuarioPublicacion = null;
+    let errorUsuarioPublicacion = null;
+
+    if (usuarioActivoPublicacion) {
+        try {
+            usuarioPublicacion = await obtenerPorId(usuarioActivoPublicacion.id);
+        } catch (error) {
+            errorUsuarioPublicacion = error;
+            console.error("No se pudo comprobar la sesión:", error);
+        }
+    }
 
     if (!usuarioPublicacion) {
 
-        cerrarSesion();
-        window.location.href = "login.html";
+        if (errorUsuarioPublicacion && !errorUsuarioPublicacion.message.includes("404")) {
+            const estado = document.querySelector("#publication-status");
+            estado.textContent =
+                "No se pudo comprobar tu sesión. Comprueba que la API está activa.";
+            formularioPublicacion.querySelector('button[type="submit"]').disabled = true;
+        } else {
+            cerrarSesion();
+            window.location.href = "login.html";
+        }
 
     } else {
 
@@ -479,6 +520,10 @@ if (formularioPublicacion) {
         const categoria = document.querySelector("#publication-category");
         const contenido = document.querySelector("#publication-content");
         const imagen = document.querySelector("#publication-image");
+        const estadoPublicacion = document.querySelector("#publication-status");
+        const botonPublicar = formularioPublicacion.querySelector(
+            'button[type="submit"]'
+        );
         const visibilidad = formularioPublicacion.querySelector(
             '[name="visibility"], #visibility'
         );
@@ -722,18 +767,23 @@ if (formularioPublicacion) {
                 };
 
                 // Guardar la publicación.
+                estadoPublicacion.textContent = "Guardando publicación...";
+                botonPublicar.disabled = true;
                 await crearPublicacion(nuevaPublicacion);
 
-                alert("¡Tu publicación se ha creado correctamente!");
+                estadoPublicacion.textContent = "Publicación guardada correctamente.";
 
                 formularioPublicacion.reset();
 
                 actualizarContador();
                 validarImagen();
 
-            } catch {
-
-                alert("No se ha podido guardar la publicación. Inténtalo de nuevo.");
+            } catch (error) {
+                console.error("No se pudo guardar la publicación:", error);
+                estadoPublicacion.textContent =
+                    "No se pudo guardar la publicación. Tus datos siguen en el formulario.";
+            } finally {
+                botonPublicar.disabled = false;
             }
         });
     }

@@ -107,6 +107,14 @@ function crearTarjetaPublicacion(publicacion, usuario) {
     return article;
 }
 
+export function mostrarMensaje(texto, contenedor, rol = "status") {
+    if (!contenedor) return;
+    const mensaje = document.createElement("p");
+    mensaje.setAttribute("role", rol);
+    mensaje.textContent = texto;
+    contenedor.appendChild(mensaje);
+}
+
 export function mostrarPublicaciones(publicaciones, usuarios) {
     const contenedor = document.querySelector("#posts-container");
 
@@ -114,14 +122,23 @@ export function mostrarPublicaciones(publicaciones, usuarios) {
         return;
     }
 
+    const titulo = contenedor.querySelector("#posts-title");
+    contenedor.replaceChildren(...(titulo ? [titulo] : []));
+    let publicacionesMostradas = 0;
+
     publicaciones.forEach(publicacion => {
         const usuario = buscarUsuario(publicacion.usuarioId, usuarios);
 
         if (usuario) {
             const tarjeta = crearTarjetaPublicacion(publicacion, usuario);
             contenedor.appendChild(tarjeta);
+            publicacionesMostradas++;
         }
     });
+
+    if (publicacionesMostradas === 0) {
+        mostrarMensaje("No hay publicaciones para mostrar.", contenedor);
+    }
 }
 
 export function mostrarDetallePublicacion(publicacion, usuario) {

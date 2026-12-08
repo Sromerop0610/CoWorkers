@@ -2,6 +2,11 @@
 import { obtenerTodos, obtenerTodasLasPublicaciones } from "./almacen.js";
 import { mostrarPublicaciones, mostrarDetallePublicacion } from "./ui.js";
 
+const estadoPublicaciones = document.querySelector("#posts-status");
+if (estadoPublicaciones) {
+    estadoPublicaciones.textContent = "Cargando publicaciones...";
+}
+
 let usuarios = [];
 let publicaciones = [];
 let apiDisponible = true;
@@ -38,6 +43,25 @@ if (!apiDisponible && pagina.endsWith("post.html")) {
     cargarDetallePublicacion();
 } else {
     mostrarPublicaciones(publicaciones, usuarios);
+}
+
+mostrarAyuda();
+
+async function mostrarAyuda() {
+    const ayuda = document.querySelector("#help-content");
+    if (!ayuda) return;
+
+    ayuda.textContent = "Cargando ayuda...";
+    try {
+        const respuesta = await fetch("./ayuda.txt", { method: "GET" });
+        if (!respuesta.ok) {
+            throw new Error(`Error ${respuesta.status} al cargar la ayuda.`);
+        }
+        ayuda.textContent = await respuesta.text();
+    } catch (error) {
+        console.error("No se pudo cargar el archivo de ayuda:", error);
+        ayuda.textContent = "La ayuda no está disponible en este momento.";
+    }
 }
 
 function cargarDetallePublicacion() {

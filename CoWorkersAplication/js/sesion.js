@@ -5,6 +5,8 @@ import {
     eliminarPublicacion
 } from "./almacen.js";
 
+import { mostrarMensaje } from "./ui.js";
+
 const CLAVE_SESION = "usuarioActivo";
 
 // Obtener el usuario que tiene la sesión iniciada.
@@ -40,11 +42,25 @@ if (botonEliminar) {
     if (!usuarioActivo) {
         window.location.href = "login.html";
     } else {
-        const usuario = await obtenerPorId(usuarioActivo.id);
+        let usuario = null;
+        let errorUsuario = null;
+        try {
+            usuario = await obtenerPorId(usuarioActivo.id);
+        } catch (error) {
+            errorUsuario = error;
+            console.error("No se pudo cargar el perfil:", error);
+        }
 
         if (!usuario) {
-            cerrarSesion();
-            window.location.href = "login.html";
+            if (!errorUsuario || errorUsuario.message.includes("404")) {
+                cerrarSesion();
+                window.location.href = "login.html";
+            } else {
+                const estadoPerfil = document.createElement("p");
+                estadoPerfil.setAttribute("role", "alert");
+                estadoPerfil.textContent = "No se pudo cargar el perfil. Inténtalo más tarde.";
+                document.querySelector(".profile-page")?.prepend(estadoPerfil);
+            }
         } else {
             const nombreLateral = document.querySelector("#sidebar-username");
             const nombrePerfil = document.querySelector("#profile-username");
@@ -78,6 +94,8 @@ if (botonEliminar) {
             const mensajeSinPublicaciones = document.querySelector("#no-publications-message");
 
             async function mostrarPublicaciones() {
+                contenedorPublicaciones.replaceChildren();
+                mostrarMensaje("Cargando publicaciones...", contenedorPublicaciones);
                 const publicaciones = await obtenerTodasLasPublicaciones();
 
                 const publicacionesUsuario = publicaciones.filter(
@@ -168,25 +186,38 @@ if (botonEliminar) {
                             return;
                         }
 
-                        const publicacionActual = (await obtenerTodasLasPublicaciones()).find(
-                            elemento => elemento.id === publicacion.id
-                        );
+                        const estadoEliminacion = document.createElement("p");
+                        estadoEliminacion.setAttribute("role", "status");
+                        estadoEliminacion.textContent = "Eliminando publicación...";
+                        acciones.appendChild(estadoEliminacion);
 
-                        if (
-                            !publicacionActual ||
-                            publicacionActual.usuarioId !== usuario.id
-                        ) {
-                            alert("No puedes eliminar esta publicación.");
-                            mostrarPublicaciones();
-                            return;
-                        }
-
-                        const eliminada = await eliminarPublicacion(publicacion.id);
-
-                        if (eliminada) {
-                            mostrarPublicaciones();
-                        } else {
-                            alert("No se ha podido eliminar la publicación.");
+                        let eliminada = false;
+                        try {
+                            const publicaciones = await obtenerTodasLasPublicaciones();
+                            const publicacionActual = publicaciones.find(
+                                elemento => elemento.id === publicacion.id
+                            );
+                            if (!publicacionActual || publicacionActual.usuarioId !== usuario.id) {
+                                estadoEliminacion.textContent = "No puedes eliminar esta publicación.";
+                                return;
+                            }
+                            await eliminarPublicacion(publicacion.id);
+                            eliminada = true;
+                            await mostrarPublicaciones();
+                        } catch (error) {
+                            console.error("No se pudo eliminar la publicación:", error);
+                            if (estadoEliminacion.isConnected) {
+                                estadoEliminacion.textContent = "No se pudo eliminar. Inténtalo de nuevo.";
+                            } else {
+                                contenedorPublicaciones.replaceChildren();
+                                mostrarMensaje(
+                                    eliminada
+                                        ? "Se eliminó, pero no se pudo actualizar la lista."
+                                        : "No se pudo cargar la lista. Inténtalo de nuevo.",
+                                    contenedorPublicaciones,
+                                    "alert"
+                                );
+                            }
                         }
                     });
 
@@ -200,7 +231,15 @@ if (botonEliminar) {
             }
 
             if (contenedorPublicaciones && mensajeSinPublicaciones) {
-                mostrarPublicaciones();
+                mostrarPublicaciones().catch(error => {
+                    console.error("No se pudieron cargar las publicaciones:", error);
+                    contenedorPublicaciones.replaceChildren();
+                    mostrarMensaje(
+                        "No se pudieron cargar tus publicaciones. Inténtalo de nuevo.",
+                        contenedorPublicaciones,
+                        "alert"
+                    );
+                });
             }
 
             // ------------------------------------
@@ -216,11 +255,15 @@ if (botonEliminar) {
                     return;
                 }
 
-                const eliminado = await eliminar(usuario.id);
-
-                if (eliminado) {
+                const estadoCuenta = document.querySelector("#account-status");
+                estadoCuenta.textContent = "Eliminando cuenta...";
+                try {
+                    await eliminar(usuario.id);
                     cerrarSesion();
                     window.location.href = "login.html";
+                } catch (error) {
+                    console.error("No se pudo eliminar la cuenta:", error);
+                    estadoCuenta.textContent = "No se pudo eliminar la cuenta. Inténtalo de nuevo.";
                 }
             });
         }
