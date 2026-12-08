@@ -4,7 +4,40 @@ function buscarUsuario(usuarioId, usuarios) {
 }
 
 function formatearFecha(fecha) {
-    return new Date(fecha + "T00:00:00").toLocaleDateString("es-ES");
+    const fechaNormalizada = fecha || new Date().toISOString();
+    return new Date(
+        fechaNormalizada.includes("T")
+            ? fechaNormalizada
+            : `${fechaNormalizada}T00:00:00`
+    ).toLocaleDateString("es-ES");
+}
+
+function obtenerTitulo(publicacion) {
+    return publicacion.titulo || publicacion.title || "Publicación";
+}
+
+function obtenerContenido(publicacion) {
+    return publicacion.contenido || publicacion.content || "";
+}
+
+function obtenerImagen(publicacion) {
+    return publicacion.imagen || publicacion.image;
+}
+
+function obtenerCategoria(publicacion) {
+    return publicacion.categoria || publicacion.category || "";
+}
+
+function obtenerFecha(publicacion) {
+    return publicacion.fecha || publicacion.fechaCreacion;
+}
+
+function obtenerNombre(usuario) {
+    return usuario.nombre || usuario.username || "Usuario";
+}
+
+function obtenerProfesion(usuario) {
+    return usuario.profesion || "Miembro de la comunidad";
 }
 
 function crearTarjetaPublicacion(publicacion, usuario) {
@@ -12,30 +45,30 @@ function crearTarjetaPublicacion(publicacion, usuario) {
     article.classList.add("post");
 
     const titulo = document.createElement("h3");
-    titulo.textContent = publicacion.titulo;
+    titulo.textContent = obtenerTitulo(publicacion);
 
     const header = document.createElement("header");
     header.classList.add("post-user");
 
     const avatar = document.createElement("span");
     avatar.classList.add("user-image");
-    avatar.textContent = usuario.avatar;
+    avatar.textContent = usuario.avatar || obtenerNombre(usuario).slice(0, 2).toUpperCase();
 
     const nombre = document.createElement("span");
-    nombre.textContent = usuario.nombre;
+    nombre.textContent = obtenerNombre(usuario);
 
     const profesion = document.createElement("p");
-    profesion.textContent = usuario.profesion;
+    profesion.textContent = obtenerProfesion(usuario);
 
     header.append(avatar, nombre, profesion);
 
     const imagen = document.createElement("figure");
     imagen.classList.add("post-image");
 
-    if (publicacion.imagen) {
+    if (obtenerImagen(publicacion)) {
         const img = document.createElement("img");
-        img.src = publicacion.imagen;
-        img.alt = publicacion.titulo;
+        img.src = obtenerImagen(publicacion);
+        img.alt = obtenerTitulo(publicacion);
         imagen.appendChild(img);
     } else {
         imagen.hidden = true;
@@ -45,14 +78,14 @@ function crearTarjetaPublicacion(publicacion, usuario) {
     descripcion.classList.add("post-description");
 
     const contenido = document.createElement("p");
-    contenido.textContent = publicacion.contenido;
+    contenido.textContent = obtenerContenido(publicacion);
 
     const categoria = document.createElement("p");
-    categoria.textContent = "Categoría: " + publicacion.categoria;
+    categoria.textContent = "Categoría: " + obtenerCategoria(publicacion);
 
     const fecha = document.createElement("time");
-    fecha.textContent = formatearFecha(publicacion.fecha);
-    fecha.dateTime = publicacion.fecha;
+    fecha.textContent = formatearFecha(obtenerFecha(publicacion));
+    fecha.dateTime = obtenerFecha(publicacion) || "";
 
     descripcion.append(contenido, categoria, fecha);
 
@@ -61,10 +94,10 @@ function crearTarjetaPublicacion(publicacion, usuario) {
 
     const likes = document.createElement("button");
     likes.type = "button";
-    likes.textContent = "♡ " + publicacion.likes + " Likes";
+    likes.textContent = "♡ " + (publicacion.likes || 0) + " Likes";
 
     const enlace = document.createElement("a");
-    enlace.href = "post.html?id=" + publicacion.id;
+    enlace.href = "post.html?id=" + encodeURIComponent(publicacion.id);
     enlace.textContent = "Ver publicación";
 
     footer.append(likes, enlace);
@@ -100,18 +133,18 @@ export function mostrarDetallePublicacion(publicacion, usuario) {
     const fecha = document.querySelector("#post-detail .post-time");
     const likes = document.querySelector("#post-detail .post-actions button");
 
-    titulo.textContent = publicacion.titulo;
-    nombre.textContent = usuario.nombre + " · " + usuario.profesion;
-    avatar.textContent = usuario.avatar;
-    contenido.textContent = publicacion.contenido;
-    fecha.textContent = formatearFecha(publicacion.fecha);
-    fecha.dateTime = publicacion.fecha;
-    likes.textContent = "♡ " + publicacion.likes + " Likes";
+    titulo.textContent = obtenerTitulo(publicacion);
+    nombre.textContent = obtenerNombre(usuario) + " · " + obtenerProfesion(usuario);
+    avatar.textContent = usuario.avatar || obtenerNombre(usuario).slice(0, 2).toUpperCase();
+    contenido.textContent = obtenerContenido(publicacion);
+    fecha.textContent = formatearFecha(obtenerFecha(publicacion));
+    fecha.dateTime = obtenerFecha(publicacion) || "";
+    likes.textContent = "♡ " + (publicacion.likes || 0) + " Likes";
 
-    if (publicacion.imagen) {
+    if (obtenerImagen(publicacion)) {
         const img = document.createElement("img");
-        img.src = publicacion.imagen;
-        img.alt = publicacion.titulo;
+        img.src = obtenerImagen(publicacion);
+        img.alt = obtenerTitulo(publicacion);
 
         imagen.replaceChildren(img);
         imagen.hidden = false;

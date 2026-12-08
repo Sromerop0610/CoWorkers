@@ -40,7 +40,7 @@ if (botonEliminar) {
     if (!usuarioActivo) {
         window.location.href = "login.html";
     } else {
-        const usuario = obtenerPorId(usuarioActivo.id);
+        const usuario = await obtenerPorId(usuarioActivo.id);
 
         if (!usuario) {
             cerrarSesion();
@@ -77,8 +77,8 @@ if (botonEliminar) {
             const contenedorPublicaciones = document.querySelector("#user-publications");
             const mensajeSinPublicaciones = document.querySelector("#no-publications-message");
 
-            function mostrarPublicaciones() {
-                const publicaciones = obtenerTodasLasPublicaciones();
+            async function mostrarPublicaciones() {
+                const publicaciones = await obtenerTodasLasPublicaciones();
 
                 const publicacionesUsuario = publicaciones.filter(
                     publicacion => publicacion.usuarioId === usuario.id
@@ -98,12 +98,12 @@ if (botonEliminar) {
                     const tarjeta = document.createElement("article");
                     tarjeta.classList.add("publication-card");
 
-                    if (publicacion.image) {
+                    if (publicacion.image || publicacion.imagen) {
                         const figura = document.createElement("figure");
                         figura.classList.add("publication-image");
 
                         const imagen = document.createElement("img");
-                        imagen.src = publicacion.image;
+                        imagen.src = publicacion.image || publicacion.imagen;
                         imagen.alt = "Imagen de la publicación";
 
                         figura.appendChild(imagen);
@@ -114,19 +114,19 @@ if (botonEliminar) {
                     encabezado.classList.add("publication-content");
 
                     const titulo = document.createElement("h3");
-                    titulo.textContent = publicacion.title;
+                    titulo.textContent = publicacion.title || publicacion.titulo;
 
                     const meta = document.createElement("p");
                     meta.classList.add("publication-meta");
 
-                    const fecha = new Date(publicacion.fechaCreacion);
+                    const fecha = new Date(publicacion.fechaCreacion || publicacion.fecha);
                     meta.textContent =
-                        `${publicacion.category} · ${fecha.toLocaleDateString("es-ES")}`;
+                        `${publicacion.category || publicacion.categoria} · ${fecha.toLocaleDateString("es-ES")}`;
 
                     encabezado.append(titulo, meta);
 
                     const contenido = document.createElement("p");
-                    contenido.textContent = publicacion.content;
+                    contenido.textContent = publicacion.content || publicacion.contenido;
 
                     // Botón para editar.
                     const botonEditar = document.createElement("button");
@@ -151,7 +151,7 @@ if (botonEliminar) {
                     botonBorrar.type = "button";
                     botonBorrar.textContent = "Eliminar";
 
-                    botonBorrar.addEventListener("click", () => {
+                    botonBorrar.addEventListener("click", async () => {
                         const confirmar = window.confirm(
                             "¿Estás seguro de que quieres eliminar esta publicación? Esta acción no se puede deshacer."
                         );
@@ -168,7 +168,7 @@ if (botonEliminar) {
                             return;
                         }
 
-                        const publicacionActual = obtenerTodasLasPublicaciones().find(
+                        const publicacionActual = (await obtenerTodasLasPublicaciones()).find(
                             elemento => elemento.id === publicacion.id
                         );
 
@@ -181,7 +181,7 @@ if (botonEliminar) {
                             return;
                         }
 
-                        const eliminada = eliminarPublicacion(publicacion.id);
+                        const eliminada = await eliminarPublicacion(publicacion.id);
 
                         if (eliminada) {
                             mostrarPublicaciones();
@@ -207,7 +207,7 @@ if (botonEliminar) {
             // ELIMINAR CUENTA
             // ------------------------------------
 
-            botonEliminar.addEventListener("click", () => {
+            botonEliminar.addEventListener("click", async () => {
                 const confirmar = window.confirm(
                     "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer."
                 );
@@ -216,7 +216,7 @@ if (botonEliminar) {
                     return;
                 }
 
-                const eliminado = eliminar(usuario.id);
+                const eliminado = await eliminar(usuario.id);
 
                 if (eliminado) {
                     cerrarSesion();

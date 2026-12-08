@@ -1,3 +1,5 @@
+import { obtenerTodos } from "./almacen.js";
+
 const formulario = document.querySelector("#login-form");
 
 const campoIdentificador = document.querySelector("#login-identifier");
@@ -88,15 +90,14 @@ formulario.addEventListener("submit", async (evento) => {
 
     try {
 
-        const datosGuardados = localStorage.getItem("usuarios");
-        const usuarios = datosGuardados ? JSON.parse(datosGuardados) : [];
+        const usuarios = await obtenerTodos();
 
         const usuario = usuarios.find(usuario =>
-            usuario.username.toLowerCase() === identificador ||
-            usuario.email.toLowerCase() === identificador
+            usuario.username?.toLowerCase() === identificador ||
+            usuario.email?.toLowerCase() === identificador
         );
 
-        if (!usuario) {
+        if (!usuario || !usuario.passwordSalt || !usuario.passwordHash) {
             errorLogin.textContent = "Usuario o contraseña incorrectos.";
             return;
         }

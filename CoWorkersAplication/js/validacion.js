@@ -31,7 +31,7 @@ if (formularioRegistro) {
 
     const usuarioActivo = obtenerUsuarioActivo();
     let usuarioEnEdicion = usuarioActivo
-        ? obtenerPorId(usuarioActivo.id)
+        ? await obtenerPorId(usuarioActivo.id)
         : null;
 
     // Si la sesión apunta a un usuario que ya no existe, se cierra.
@@ -323,7 +323,14 @@ if (formularioRegistro) {
 
 
         // Comprobar que el nombre y el correo no estén ocupados.
-        const usuarios = obtenerTodos();
+        let usuarios;
+
+        try {
+            usuarios = await obtenerTodos();
+        } catch {
+            alert("No se pudo conectar con la API. Comprueba que npm run api está en marcha.");
+            return;
+        }
 
         const usuarioExiste = usuarios.some(usuario =>
             usuario.id !== (modoEdicion ? usuarioEnEdicion.id : null) &&
@@ -371,7 +378,7 @@ if (formularioRegistro) {
                 birthdate
             };
 
-            const usuarioActualizado = actualizar(
+            const usuarioActualizado = await actualizar(
                 usuarioEnEdicion.id,
                 datosActualizados
             );
@@ -415,7 +422,7 @@ if (formularioRegistro) {
                 birthdate
             };
 
-            crear(nuevoUsuario);
+            await crear(nuevoUsuario);
 
             // Mostrar confirmación del registro.
             let mensajeExito = document.querySelector("#register-success");
@@ -434,7 +441,7 @@ if (formularioRegistro) {
 
             mensajeExito.textContent = "Cuenta creada correctamente.";
 
-        } catch (error) {
+        } catch {
 
             document.querySelector("#password-error").textContent =
                 "No se ha podido preparar la contraseña. Inténtalo de nuevo.";
@@ -458,7 +465,7 @@ if (formularioPublicacion) {
     const usuarioActivoPublicacion = obtenerUsuarioActivo();
 
     const usuarioPublicacion = usuarioActivoPublicacion
-        ? obtenerPorId(usuarioActivoPublicacion.id)
+        ? await obtenerPorId(usuarioActivoPublicacion.id)
         : null;
 
     if (!usuarioPublicacion) {
@@ -715,7 +722,7 @@ if (formularioPublicacion) {
                 };
 
                 // Guardar la publicación.
-                crearPublicacion(nuevaPublicacion);
+                await crearPublicacion(nuevaPublicacion);
 
                 alert("¡Tu publicación se ha creado correctamente!");
 
@@ -724,7 +731,7 @@ if (formularioPublicacion) {
                 actualizarContador();
                 validarImagen();
 
-            } catch (error) {
+            } catch {
 
                 alert("No se ha podido guardar la publicación. Inténtalo de nuevo.");
             }

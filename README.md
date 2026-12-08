@@ -270,3 +270,13 @@ Los formularios están conectados con JavaScript y cuentan con validaciones para
 Queda pendiente implementar la función de recordar los datos escritos previamente en los campos de los formularios mediante `localStorage`, para que cuando el usuario vuelva a acceder a ellos pueda recuperar la información introducida anteriormente.
 
 Las funcionalidades restantes del backlog inicial, como la mensajería, las notificaciones y las interacciones, quedan fuera de las funcionalidades implementadas hasta el momento.
+
+# Puesta en marcha de la aplicación y la API
+
+La aplicación utiliza una API REST local basada en json-server. Desde la carpeta raíz del proyecto:
+
+1. Ejecuta `npm install` para instalar las dependencias.
+2. En una terminal, ejecuta `npm run api`. La API estará disponible en `http://localhost:3000`.
+3. En otra terminal, sirve la carpeta `CoWorkersAplication` con Live Server y abre `index.html`. La web necesita servirse por HTTP; no la abras directamente con `file://`.
+
+La API guarda sus datos en `db.json` y ofrece las colecciones `/usuarios`, `/publicaciones` y `/mensajes`. Las operaciones de lectura y escritura de la aplicación pasan por `CoWorkersAplication/js/almacen.js`. json-server genera los identificadores al crear registros.
