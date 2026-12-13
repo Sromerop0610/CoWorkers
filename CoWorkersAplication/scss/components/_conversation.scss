@@ -35,6 +35,12 @@ body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul {
 
 .chat,
 body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li {
+  container: conversation-card / inline-size;
+}
+
+.chat,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li,
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li {
   display: flex;
   align-items: flex-start;
   gap: var(--espaciado-12);
@@ -70,4 +76,51 @@ body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > l
 body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article time {
   color: var(--sub-title);
   font-size: var(--tamano-de-fuente-12);
+}
+
+@container conversation-card (max-width: 19rem) {
+  .chat > article,
+  body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--espaciado-4) var(--espaciado-8);
+  }
+
+  .chat > article h3,
+  body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article h3 {
+    grid-column: 1;
+    grid-row: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat > article time,
+  body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article time {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .chat > article p,
+  body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button {
+    gap: var(--espaciado-8);
+    padding: var(--espaciado-12);
+  }
+
+  section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span[aria-hidden="true"] {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    flex-basis: 1.75rem;
+  }
+
+  section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span:not([aria-hidden="true"]) > span:nth-of-type(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

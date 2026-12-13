@@ -1,159 +1,143 @@
-@use "sass:map";
+:root {
+  color-scheme: light;
 
-// Los codeSyntax WEB de las variables de Figma están vacíos.
-// Se normalizan sus nombres: minúsculas y "/" o espacios sustituidos por "-".
-$primitives: (
-  "violeta-50": #f5f3ff,
-  "violeta-100": #ede9fe,
-  "violeta-200": #ddd6fe,
-  "violeta-300": #c4b5fd,
-  "violeta-400": #a78bfa,
-  "violeta-500": #8b5cf6,
-  "violeta-600": #7c3aed,
-  "violeta-700-og": #6d28d9,
-  "violeta-800": #5b21b6,
-  "violeta-900": #4c1d95,
-  "rosa-50": #fbf3f6,
-  "rosa-100": #f7e7ed,
-  "rosa-200": #efcedb,
-  "rosa-300": #e3a7be,
-  "rosa-400": #d67e9f,
-  "rosa-500": #c65f86,
-  "rosa-600": #b95079,
-  "rosa-700": #a7476d,
-  "rosa-800": #893a59,
-  "rosa-900": #702f49,
-  "gris-50": #fafafa,
-  "gris-100": #f5f5f5,
-  "gris-200": #e5e5e5,
-  "gris-300": #d4d4d4,
-  "gris-400": #a3a3a3,
-  "gris-500": #737373,
-  "gris-600": #525252,
-  "gris-700": #404040,
-  "gris-800": #262626,
-  "gris-900": #171717,
-  "verde-50": #f0fdf4,
-  "verde-100": #dcfce7,
-  "verde-200": #bbf7d0,
-  "verde-300": #86efac,
-  "verde-400": #4ade80,
-  "verde-500": #22c55e,
-  "verde-600": #16a34a,
-  "verde-700": #15803d,
-  "verde-800": #166534,
-  "verde-900": #14532d,
-  "rojo-50": #fef2f2,
-  "rojo-100": #fee2e2,
-  "rojo-200": #fecaca,
-  "rojo-300": #fca5a5,
-  "rojo-400": #f87171,
-  "rojo-500": #ef4444,
-  "rojo-600": #dc2626,
-  "rojo-700": #b91c1c,
-  "rojo-800": #991b1b,
-  "rojo-900": #7f1d1d,
-  "amarillo-50": #fefce8,
-  "amarillo-100": #fef3c7,
-  "amarillo-200": #fef08a,
-  "amarillo-300": #fde047,
-  "amarillo-400": #facc15,
-  "amarillo-500": #eab308,
-  "amarillo-600": #ca8a04,
-  "amarillo-700": #a16207,
-  "amarillo-800": #854d0e,
-  "amarillo-900": #713f12,
-  "color-2": #fff
-);
+  /* Primitivos de la colección «Primitivos» de Figma. */
+  --violeta-50: #f5f3ff;
+  --violeta-100: #ede9fe;
+  --violeta-200: #ddd6fe;
+  --violeta-300: #c4b5fd;
+  --violeta-400: #a78bfa;
+  --violeta-500: #8b5cf6;
+  --violeta-600: #7c3aed;
+  --violeta-700-og: #6d28d9;
+  --violeta-800: #5b21b6;
+  --violeta-900: #4c1d95;
 
-// Cada token semántico apunta al primitivo definido por Figma.
-$semantic-aliases: (
-  "primary": "violeta-700-og",
-  "button": "violeta-300",
-  "background": "violeta-50",
-  "secondary": "violeta-300",
-  "surface": "violeta-100",
-  "edge": "violeta-900",
-  "header": "violeta-300",
-  "on-primary": "violeta-50",
-  "on-secondary": "violeta-800",
-  "hover": "rosa-200",
-  "on-hover": "violeta-800",
-  "error": "rojo-500",
-  "success": "verde-500",
-  "warning": "amarillo-500",
-  "title": "violeta-900",
-  "sub-title": "violeta-500",
-  "details": "rosa-300",
-  "text": "violeta-700-og"
-);
+  --rosa-50: #fbf3f6;
+  --rosa-100: #f7e7ed;
+  --rosa-200: #efcedb;
+  --rosa-300: #e3a7be;
+  --rosa-400: #d67e9f;
+  --rosa-500: #c65f86;
+  --rosa-600: #b95079;
+  --rosa-700: #a7476d;
+  --rosa-800: #893a59;
+  --rosa-900: #702f49;
 
-$font-families: (
-  "font-1": "Inter",
-  "font-2": "Manrope"
-);
+  --gris-50: #fafafa;
+  --gris-100: #f5f5f5;
+  --gris-200: #e5e5e5;
+  --gris-300: #d4d4d4;
+  --gris-400: #a3a3a3;
+  --gris-500: #737373;
+  --gris-600: #525252;
+  --gris-700: #404040;
+  --gris-800: #262626;
+  --gris-900: #171717;
 
-$font-weights: (
-  "regular": 400,
-  "medium": 500,
-  "semibold": 600,
-  "bold": 700
-);
+  --verde-50: #f0fdf4;
+  --verde-100: #dcfce7;
+  --verde-200: #bbf7d0;
+  --verde-300: #86efac;
+  --verde-400: #4ade80;
+  --verde-500: #22c55e;
+  --verde-600: #16a34a;
+  --verde-700: #15803d;
+  --verde-800: #166534;
+  --verde-900: #14532d;
 
-$font-sizes: (
-  "12": 12px,
-  "14": 14px,
-  "16": 16px,
-  "18": 18px,
-  "20": 20px,
-  "24": 24px,
-  "30": 30px,
-  "32": 32px,
-  "36": 36px,
-  "48": 48px,
-  "60": 60px,
-  "72": 72px
-);
+  --rojo-50: #fef2f2;
+  --rojo-100: #fee2e2;
+  --rojo-200: #fecaca;
+  --rojo-300: #fca5a5;
+  --rojo-400: #f87171;
+  --rojo-500: #ef4444;
+  --rojo-600: #dc2626;
+  --rojo-700: #b91c1c;
+  --rojo-800: #991b1b;
+  --rojo-900: #7f1d1d;
 
-$spacing: (
-  "0": 0,
-  "2": 2px,
-  "4": 4px,
-  "8": 8px,
-  "12": 12px,
-  "16": 16px,
-  "20": 20px,
-  "24": 24px,
-  "32": 32px,
-  "40": 40px,
-  "48": 48px,
-  "64": 64px,
-  "80": 80px,
-  "96": 96px,
-  "128": 128px
-);
+  --amarillo-50: #fefce8;
+  --amarillo-100: #fef3c7;
+  --amarillo-200: #fef08a;
+  --amarillo-300: #fde047;
+  --amarillo-400: #facc15;
+  --amarillo-500: #eab308;
+  --amarillo-600: #ca8a04;
+  --amarillo-700: #a16207;
+  --amarillo-800: #854d0e;
+  --amarillo-900: #713f12;
 
-$radii: (
-  "0": 0,
-  "2": 2px,
-  "4": 4px,
-  "8": 8px,
-  "12": 12px,
-  "16": 16px,
-  "24": 24px,
-  "32": 32px,
-  "9999": 9999px
-);
+  --color-2: #fff;
 
-// Puntos de corte de Sass; los valores del modo oscuro se incorporarán más adelante.
+  /* Semánticos de la colección «Semanticos», modo claro. */
+  --primary: var(--violeta-700-og);
+  --button: var(--violeta-300);
+  --background: var(--violeta-50);
+  --secondary: var(--violeta-300);
+  --surface: var(--violeta-100);
+  --edge: var(--violeta-900);
+  --header: var(--violeta-300);
+  --on-primary: var(--violeta-50);
+  --on-secondary: var(--violeta-800);
+  --hover: var(--rosa-200);
+  --on-hover: var(--violeta-800);
+  --error: var(--rojo-500);
+  --success: var(--verde-500);
+  --warning: var(--amarillo-500);
+  --title: var(--violeta-900);
+  --sub-title: var(--violeta-500);
+  --details: var(--rosa-300);
+  --text: var(--violeta-700-og);
+
+  /* Tipografía primitiva: familias, pesos y tamaños. */
+  --tipografia-font-1: "Inter";
+  --tipografia-font-2: "Manrope";
+  --peso-de-fuente-regular: 400;
+  --peso-de-fuente-medium: 500;
+  --peso-de-fuente-semibold: 600;
+  --peso-de-fuente-bold: 700;
+  --tamano-de-fuente-12: 0.75rem;
+  --tamano-de-fuente-14: 0.875rem;
+  --tamano-de-fuente-16: 1rem;
+  --tamano-de-fuente-18: 1.125rem;
+  --tamano-de-fuente-20: 1.25rem;
+  --tamano-de-fuente-24: 1.5rem;
+  --tamano-de-fuente-30: 1.875rem;
+  --tamano-de-fuente-32: 2rem;
+  --tamano-de-fuente-36: 2.25rem;
+  --tamano-de-fuente-48: 3rem;
+  --tamano-de-fuente-60: 3.75rem;
+  --tamano-de-fuente-72: 4.5rem;
+
+  /* Escalas primitivas de espaciado y radios en rem. */
+  --espaciado-0: 0;
+  --espaciado-2: 0.125rem;
+  --espaciado-4: 0.25rem;
+  --espaciado-8: 0.5rem;
+  --espaciado-12: 0.75rem;
+  --espaciado-16: 1rem;
+  --espaciado-20: 1.25rem;
+  --espaciado-24: 1.5rem;
+  --espaciado-32: 2rem;
+  --espaciado-40: 2.5rem;
+  --espaciado-48: 3rem;
+  --espaciado-64: 4rem;
+  --espaciado-80: 5rem;
+  --espaciado-96: 6rem;
+  --espaciado-128: 8rem;
+
+  --radio-0: 0;
+  --radio-2: 0.125rem;
+  --radio-4: 0.25rem;
+  --radio-8: 0.5rem;
+  --radio-12: 0.75rem;
+  --radio-16: 1rem;
+  --radio-24: 1.5rem;
+  --radio-32: 2rem;
+  --radio-9999: 624.9375rem;
+
+}
+
 $bp-md: 48rem;
 $bp-lg: 90rem;
-
-@function primitive($name) {
-  @return map.get($primitives, $name);
-}
-
-@function semantic-color($name) {
-  $primitive-name: map.get($semantic-aliases, $name);
-  @return map.get($primitives, $primitive-name);
-}

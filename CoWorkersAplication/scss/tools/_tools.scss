@@ -1,0 +1,12 @@
+@use "../settings/tokens" as tokens;
+
+@mixin focus-ring($color: var(--primary)) {
+  outline: 3px solid $color;
+  outline-offset: 2px;
+}
+
+@mixin from($width) {
+  @media (width >= $width) {
+    @content;
+  }
+}

@@ -8,7 +8,9 @@
   },
   "scripts": {
     "lint": "eslint \"CoWorkersAplication/js/**/*.js\"",
-    "api": "json-server --watch db.json"
+    "api": "json-server --watch db.json",
+    "dev": "sass --watch CoWorkersAplication/scss/main.scss:CoWorkersAplication/css/main.css",
+    "build": "sass --style=compressed --no-source-map CoWorkersAplication/scss/main.scss:CoWorkersAplication/css/main.css"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
-    "json-server": "^0.17.4"
+    "json-server": "^0.17.4",
+    "sass": "^1.109.0"
   }
 }
