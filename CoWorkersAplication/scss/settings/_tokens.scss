@@ -1,0 +1,159 @@
+@use "sass:map";
+
+// Los codeSyntax WEB de las variables de Figma están vacíos.
+// Se normalizan sus nombres: minúsculas y "/" o espacios sustituidos por "-".
+$primitives: (
+  "violeta-50": #f5f3ff,
+  "violeta-100": #ede9fe,
+  "violeta-200": #ddd6fe,
+  "violeta-300": #c4b5fd,
+  "violeta-400": #a78bfa,
+  "violeta-500": #8b5cf6,
+  "violeta-600": #7c3aed,
+  "violeta-700-og": #6d28d9,
+  "violeta-800": #5b21b6,
+  "violeta-900": #4c1d95,
+  "rosa-50": #fbf3f6,
+  "rosa-100": #f7e7ed,
+  "rosa-200": #efcedb,
+  "rosa-300": #e3a7be,
+  "rosa-400": #d67e9f,
+  "rosa-500": #c65f86,
+  "rosa-600": #b95079,
+  "rosa-700": #a7476d,
+  "rosa-800": #893a59,
+  "rosa-900": #702f49,
+  "gris-50": #fafafa,
+  "gris-100": #f5f5f5,
+  "gris-200": #e5e5e5,
+  "gris-300": #d4d4d4,
+  "gris-400": #a3a3a3,
+  "gris-500": #737373,
+  "gris-600": #525252,
+  "gris-700": #404040,
+  "gris-800": #262626,
+  "gris-900": #171717,
+  "verde-50": #f0fdf4,
+  "verde-100": #dcfce7,
+  "verde-200": #bbf7d0,
+  "verde-300": #86efac,
+  "verde-400": #4ade80,
+  "verde-500": #22c55e,
+  "verde-600": #16a34a,
+  "verde-700": #15803d,
+  "verde-800": #166534,
+  "verde-900": #14532d,
+  "rojo-50": #fef2f2,
+  "rojo-100": #fee2e2,
+  "rojo-200": #fecaca,
+  "rojo-300": #fca5a5,
+  "rojo-400": #f87171,
+  "rojo-500": #ef4444,
+  "rojo-600": #dc2626,
+  "rojo-700": #b91c1c,
+  "rojo-800": #991b1b,
+  "rojo-900": #7f1d1d,
+  "amarillo-50": #fefce8,
+  "amarillo-100": #fef3c7,
+  "amarillo-200": #fef08a,
+  "amarillo-300": #fde047,
+  "amarillo-400": #facc15,
+  "amarillo-500": #eab308,
+  "amarillo-600": #ca8a04,
+  "amarillo-700": #a16207,
+  "amarillo-800": #854d0e,
+  "amarillo-900": #713f12,
+  "color-2": #fff
+);
+
+// Cada token semántico apunta al primitivo definido por Figma.
+$semantic-aliases: (
+  "primary": "violeta-700-og",
+  "button": "violeta-300",
+  "background": "violeta-50",
+  "secondary": "violeta-300",
+  "surface": "violeta-100",
+  "edge": "violeta-900",
+  "header": "violeta-300",
+  "on-primary": "violeta-50",
+  "on-secondary": "violeta-800",
+  "hover": "rosa-200",
+  "on-hover": "violeta-800",
+  "error": "rojo-500",
+  "success": "verde-500",
+  "warning": "amarillo-500",
+  "title": "violeta-900",
+  "sub-title": "violeta-500",
+  "details": "rosa-300",
+  "text": "violeta-700-og"
+);
+
+$font-families: (
+  "font-1": "Inter",
+  "font-2": "Manrope"
+);
+
+$font-weights: (
+  "regular": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700
+);
+
+$font-sizes: (
+  "12": 12px,
+  "14": 14px,
+  "16": 16px,
+  "18": 18px,
+  "20": 20px,
+  "24": 24px,
+  "30": 30px,
+  "32": 32px,
+  "36": 36px,
+  "48": 48px,
+  "60": 60px,
+  "72": 72px
+);
+
+$spacing: (
+  "0": 0,
+  "2": 2px,
+  "4": 4px,
+  "8": 8px,
+  "12": 12px,
+  "16": 16px,
+  "20": 20px,
+  "24": 24px,
+  "32": 32px,
+  "40": 40px,
+  "48": 48px,
+  "64": 64px,
+  "80": 80px,
+  "96": 96px,
+  "128": 128px
+);
+
+$radii: (
+  "0": 0,
+  "2": 2px,
+  "4": 4px,
+  "8": 8px,
+  "12": 12px,
+  "16": 16px,
+  "24": 24px,
+  "32": 32px,
+  "9999": 9999px
+);
+
+// Puntos de corte de Sass; los valores del modo oscuro se incorporarán más adelante.
+$bp-md: 48rem;
+$bp-lg: 90rem;
+
+@function primitive($name) {
+  @return map.get($primitives, $name);
+}
+
+@function semantic-color($name) {
+  $primitive-name: map.get($semantic-aliases, $name);
+  @return map.get($primitives, $primitive-name);
+}
