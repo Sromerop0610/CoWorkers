@@ -1,5 +1,7 @@
 # CO-WORKERS
 
+**Aplicación publicada:** https://sromerop0610.github.io/CoWorkers/
+
 CO-WORKERS es una red social orientada a personas del ámbito creativo y tecnológico. Su objetivo es facilitar la conexión entre profesionales y estudiantes, permitiéndoles compartir proyectos, descubrir ideas, intercambiar opiniones y encontrar personas con las que colaborar.
 
 El proyecto se desarrolla en dos hitos principales: el primero dedicado a la planificación, definición y diseño de la aplicación; y el segundo centrado en la implementación de sus funcionalidades mediante HTML, CSS y JavaScript.
