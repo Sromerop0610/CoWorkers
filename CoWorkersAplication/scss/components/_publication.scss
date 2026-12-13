@@ -39,6 +39,14 @@
   object-fit: cover;
 }
 
+.post-image > img,
+.publication-image > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 .post:not(#post-detail) > section.post-description {
   grid-column: 2;
   grid-row: 3;

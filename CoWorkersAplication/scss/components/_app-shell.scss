@@ -86,7 +86,6 @@ body > main > aside:first-child > section:first-child > span[aria-hidden="true"]
   aspect-ratio: 144 / 130;
   border: 1px solid var(--edge);
   border-radius: 50%;
-  background-color: var(--color-2);
 }
 
 .user-image,
@@ -99,7 +98,23 @@ body > main > aside:first-child > section:first-child > span[aria-hidden="true"]
   block-size: 2.25rem;
   flex: 0 0 2.25rem;
   border-radius: 50%;
-  background-color: var(--details);
+}
+
+.profile-image > img,
+.user-image > img,
+.notification-image > img,
+.chat-image > img,
+.comment-image > img,
+.conversation-image > img,
+body > main > aside:first-child > section:first-child > span[aria-hidden="true"] > img,
+body > main > aside:last-child > section[aria-labelledby="notifications-title"] > ul > li > span[aria-hidden="true"] > img,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > span[aria-hidden="true"] > img,
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span[aria-hidden="true"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .sidebar-right,

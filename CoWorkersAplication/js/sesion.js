@@ -155,17 +155,18 @@ if (botonEliminar) {
                     const tarjeta = document.createElement("article");
                     tarjeta.classList.add("publication-card");
 
-                    if (publicacion.image || publicacion.imagen) {
-                        const figura = document.createElement("figure");
-                        figura.classList.add("publication-image");
+                    const figura = document.createElement("figure");
+                    figura.classList.add("publication-image");
 
-                        const imagen = document.createElement("img");
-                        imagen.src = publicacion.image || publicacion.imagen;
-                        imagen.alt = "Imagen de la publicación";
+                    const imagenPublicacion = publicacion.image || publicacion.imagen;
+                    const imagen = document.createElement("img");
+                    imagen.src = imagenPublicacion || "img/postVacio.avif";
+                    imagen.alt = imagenPublicacion
+                        ? (publicacion.title || publicacion.titulo || "Publicación")
+                        : "";
 
-                        figura.appendChild(imagen);
-                        tarjeta.appendChild(figura);
-                    }
+                    figura.appendChild(imagen);
+                    tarjeta.appendChild(figura);
 
                     const encabezado = document.createElement("header");
                     encabezado.classList.add("publication-content");
