@@ -1,0 +1,104 @@
+@use "../settings/tokens" as tokens;
+@use "../tools/tools" as tools;
+
+.main-container,
+body > main:has(#messages-title),
+body > main:has(#settings-title),
+body > main:has(#projects-title) {
+  display: grid;
+  grid-template-columns: minmax(0, 18.5rem) minmax(0, 46.5rem) minmax(0, 22.5rem);
+  gap: var(--espaciado-8);
+  align-items: start;
+  justify-content: center;
+  min-block-size: calc(100dvh - 5rem);
+  padding: var(--espaciado-8);
+}
+
+.main-container > .feed,
+body > main > section {
+  min-inline-size: 0;
+}
+
+body > main:has(#messages-title) {
+  grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr);
+}
+
+.sidebar-left,
+.sidebar-right,
+body > main > aside {
+  min-inline-size: 0;
+}
+
+.sidebar-right,
+body > main:has(#settings-title) > aside:last-child,
+body > main:has(#projects-title) > aside:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-20);
+}
+
+.feed {
+  min-inline-size: 0;
+}
+
+.posts,
+.project-list,
+.notification-list,
+.chat-list,
+.message-list {
+  display: grid;
+  gap: var(--espaciado-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@include tools.from(tokens.$bp-md) {
+  .main-container,
+  body > main:has(#settings-title),
+  body > main:has(#projects-title) {
+    grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr);
+  }
+
+  .sidebar-right,
+  body > main:has(#settings-title) > aside:last-child,
+  body > main:has(#projects-title) > aside:last-child {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include tools.from(tokens.$bp-lg) {
+  .main-container,
+  body > main:has(#settings-title),
+  body > main:has(#projects-title) {
+    grid-template-columns: minmax(0, 18.5rem) minmax(0, 46.5rem) minmax(0, 22.5rem);
+  }
+
+  .sidebar-right,
+  body > main:has(#settings-title) > aside:last-child,
+  body > main:has(#projects-title) > aside:last-child {
+    grid-column: auto;
+    display: flex;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .main-container,
+  body > main:has(#messages-title),
+  body > main:has(#settings-title),
+  body > main:has(#projects-title) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaciado-16);
+    padding: var(--espaciado-8);
+  }
+
+  .sidebar-right,
+  body > main:has(#settings-title) > aside:last-child,
+  body > main:has(#projects-title) > aside:last-child {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
