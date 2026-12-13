@@ -33,7 +33,7 @@ body > header > form[role="search"] input {
   padding-inline: var(--espaciado-20);
   border: 0;
   border-radius: var(--radio-32);
-  background-color: var(--details);
+  background-color: var(--control-background);
   color: var(--title);
 }
 
@@ -49,7 +49,7 @@ body > header > button {
   min-block-size: 2.25rem;
   flex: 0 0 auto;
   border: 0;
-  background-color: var(--details);
+  background-color: var(--control-background);
 }
 
 .sidebar-left,
@@ -127,7 +127,7 @@ body > main > aside:last-child > section {
   padding: var(--espaciado-16);
   border: 1px solid var(--edge);
   border-radius: var(--radio-24);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .section-heading,
@@ -207,7 +207,7 @@ body > main > aside:first-child > nav[aria-label="Navegación principal"] a[aria
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  color: var(--gris-900);
+  color: var(--on-surface);
   text-decoration: none;
 }
 
@@ -215,4 +215,21 @@ body > main > aside:first-child > nav[aria-label="Navegación principal"] a[aria
 .feed-navigation a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+
+/* Página de componentes: muestra cada modo forzando su esquema de color. */
+body > main > section[aria-labelledby="componentes-title"] {
+  grid-column: 1 / -1;
+}
+
+.scheme-light {
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+.scheme-dark {
+  color-scheme: dark;
+  background-color: var(--background);
+  color: var(--text);
 }

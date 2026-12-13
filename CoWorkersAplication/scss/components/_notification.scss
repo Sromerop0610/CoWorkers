@@ -3,7 +3,7 @@ body > main > aside:last-child > section[aria-labelledby="notifications-title"] 
   overflow: hidden;
   border: 1px solid var(--edge);
   border-radius: var(--radio-24);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .notifications > h2,
@@ -13,8 +13,8 @@ body > main > aside:last-child > section[aria-labelledby="notifications-title"] 
   align-items: center;
   justify-content: center;
   padding: var(--espaciado-16);
-  border-bottom: 1px solid var(--gris-700);
-  color: var(--gris-900);
+  border-bottom: 1px solid var(--edge);
+  color: var(--on-surface);
   font-size: var(--tamano-de-fuente-20);
   font-weight: var(--peso-de-fuente-regular);
 }
@@ -33,7 +33,7 @@ body > main > aside:last-child > section[aria-labelledby="notifications-title"] 
   align-items: flex-start;
   gap: var(--espaciado-12);
   padding-block: var(--espaciado-16);
-  border-bottom: 1px solid var(--gris-300);
+  border-bottom: 1px solid var(--edge);
 }
 
 .notification-image,

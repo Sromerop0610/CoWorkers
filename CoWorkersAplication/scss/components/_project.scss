@@ -9,7 +9,7 @@ section[aria-labelledby="projects-title"] > header {
 }
 
 section[aria-labelledby="projects-title"] > header h1 {
-  color: var(--gris-900);
+  color: var(--on-surface);
   font-size: var(--tamano-de-fuente-24);
 }
 
@@ -44,8 +44,8 @@ section[aria-labelledby="projects-title"] > section > ul > li > article {
   align-items: flex-start;
   gap: var(--espaciado-8);
   padding: var(--espaciado-12);
-  border: 1px solid var(--gris-500);
-  background-color: var(--color-2);
+  border: 1px solid var(--edge);
+  background-color: var(--surface);
 }
 
 section[aria-labelledby="projects-title"] > section > ul > li > article > header {

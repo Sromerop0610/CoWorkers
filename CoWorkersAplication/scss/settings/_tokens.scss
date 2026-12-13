@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* Primitivos de la colección «Primitivos» de Figma. */
   --violeta-50: #f5f3ff;
@@ -70,25 +70,30 @@
 
   --color-2: #fff;
 
-  /* Semánticos de la colección «Semanticos», modo claro. */
-  --primary: var(--violeta-700-og);
-  --button: var(--violeta-300);
-  --background: var(--violeta-50);
-  --secondary: var(--violeta-300);
-  --surface: var(--violeta-100);
-  --edge: var(--violeta-900);
-  --header: var(--violeta-300);
-  --on-primary: var(--violeta-50);
-  --on-secondary: var(--violeta-800);
-  --hover: var(--rosa-200);
-  --on-hover: var(--violeta-800);
-  --error: var(--rojo-500);
-  --success: var(--verde-500);
-  --warning: var(--amarillo-500);
-  --title: var(--violeta-900);
-  --sub-title: var(--violeta-500);
-  --details: var(--rosa-300);
-  --text: var(--violeta-700-og);
+  /* Semánticos con light-dark(): el claro se conserva y el oscuro usa negros con acentos puntuales. */
+  --primary: light-dark(var(--violeta-700-og), var(--violeta-500));
+  --button: light-dark(var(--violeta-300), var(--gris-800));
+  --background: light-dark(var(--violeta-50), var(--gris-900));
+  --secondary: light-dark(var(--violeta-300), var(--violeta-700-og));
+  --surface: light-dark(var(--violeta-100), var(--gris-800));
+  --edge: light-dark(var(--violeta-900), var(--gris-600));
+  --header: light-dark(var(--violeta-300), var(--gris-800));
+  --on-primary: light-dark(var(--violeta-50), var(--violeta-50));
+  --on-secondary: light-dark(var(--violeta-800), var(--gris-50));
+  --hover: light-dark(var(--rosa-200), var(--gris-700));
+  --on-hover: light-dark(var(--violeta-800), var(--gris-50));
+  --error: light-dark(var(--rojo-500), var(--rojo-400));
+  --success: light-dark(var(--verde-500), var(--verde-400));
+  --warning: light-dark(var(--amarillo-500), var(--amarillo-400));
+  --title: light-dark(var(--violeta-900), var(--gris-50));
+  --sub-title: light-dark(var(--violeta-500), var(--gris-300));
+  --details: light-dark(var(--rosa-300), var(--violeta-400));
+  --text: light-dark(var(--violeta-700-og), var(--gris-100));
+  --on-surface: light-dark(var(--violeta-900), var(--gris-50));
+  --on-surface-muted: light-dark(var(--gris-600), var(--gris-300));
+  --input-background: light-dark(var(--color-2), var(--gris-900));
+  --avatar-background: light-dark(var(--details), var(--gris-700));
+  --control-background: light-dark(var(--details), var(--gris-700));
 
   /* Tipografía primitiva: familias, pesos y tamaños. */
   --tipografia-font-1: "Inter";

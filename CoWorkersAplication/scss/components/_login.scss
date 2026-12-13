@@ -30,13 +30,13 @@ body > main > figure[aria-label="Imagen de presentación de CO-WORKERS"] {
   justify-self: center;
   border: 1px solid var(--edge);
   border-radius: var(--radio-24);
-  background-color: var(--gris-200);
+  background-color: var(--surface);
 }
 
 body > main > section[aria-labelledby="login-title"] {
   align-self: center;
   padding: var(--espaciado-20);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 #login-form {
@@ -44,7 +44,7 @@ body > main > section[aria-labelledby="login-title"] {
   padding: var(--espaciado-20);
   border: 1px solid var(--edge);
   border-radius: var(--radio-24);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 body > main > section[aria-labelledby="login-title"] h2 {

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Muestra de componentes de CO-WORKERS con sus variantes y estados en modo claro y oscuro.">
+    <title>Componentes | CO-WORKERS</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="header">
+    <a href="index.html" class="logo">CO-WORKERS</a>
+    <form class="search" role="search">
+        <label for="componentes-search">Buscar publicaciones</label>
+        <input type="search" id="componentes-search" name="q" placeholder="Buscar">
+    </form>
+    <button class="header-button" type="button" aria-label="Opciones de usuario"></button>
+</header>
+
+<main>
+    <section aria-labelledby="componentes-title">
+        <h1 id="componentes-title">Componentes</h1>
+
+        <section class="scheme-light" aria-labelledby="componentes-claro-title">
+            <h2 id="componentes-claro-title">Modo claro</h2>
+
+            <section aria-labelledby="botones-claro-title">
+                <h3 id="botones-claro-title">Botones</h3>
+                <p>
+                    <button class="button-primary" type="button">Primario</button>
+                    <button class="button-primary" type="button" disabled>Primario desactivado</button>
+                    <button class="button-outline" type="button">Contorno</button>
+                    <button class="button-secondary" type="button">Secundario</button>
+                    <button class="button-generic" type="button">Genérico</button>
+                    <button class="button-horizontal" type="button">Horizontal</button>
+                    <button class="button-sidebar" type="button">Lateral</button>
+                    <button class="button-like" type="button" aria-pressed="false">♡ Like</button>
+                    <button class="button-like" type="button" aria-pressed="true">♥ Like</button>
+                    <a class="button-comments" href="post.html">Comentarios</a>
+                </p>
+            </section>
+
+            <section aria-labelledby="campos-claro-title">
+                <h3 id="campos-claro-title">Campos</h3>
+                <p class="form-field">
+                    <label for="nombre-claro">Nombre</label>
+                    <input type="text" id="nombre-claro" name="nombre" value="Usuario">
+                </p>
+                <p class="form-field">
+                    <label for="correo-claro">Correo electrónico</label>
+                    <input type="email" id="correo-claro" name="correo" value="usuario@" aria-invalid="true" aria-describedby="correo-claro-error">
+                    <span class="error-message" id="correo-claro-error">Introduce un correo válido.</span>
+                </p>
+                <p class="form-field">
+                    <label for="mensaje-claro">Mensaje</label>
+                    <textarea id="mensaje-claro" name="mensaje" rows="3">Hola</textarea>
+                </p>
+                <label class="file-upload" for="archivo-claro">Subir imagen</label>
+                <input type="file" id="archivo-claro" name="archivo" accept="image/png,image/jpeg" hidden>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-claro" name="selector-claro">
+                    <label for="selector-claro">Selector apagado</label>
+                </p>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-claro-on" name="selector-claro-on" checked>
+                    <label for="selector-claro-on">Selector encendido</label>
+                </p>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-claro-off" name="selector-claro-off" disabled>
+                    <label for="selector-claro-off">Selector desactivado</label>
+                </p>
+            </section>
+
+            <section aria-labelledby="tarjetas-claro-title">
+                <h3 id="tarjetas-claro-title">Tarjetas y avisos</h3>
+                <span class="details">Etiqueta</span>
+
+                <article class="publication-card">
+                    <figure class="publication-image"><img src="img/postVacio.avif" alt=""></figure>
+                    <section class="publication-content">
+                        <h3>Diseñar en equipo</h3>
+                        <p class="publication-meta">Alex García · Categoría: Diseño</p>
+                        <p>Ideas para colaborar mejor en proyectos digitales.</p>
+                        <p class="publication-actions">
+                            <button class="button-like" type="button" aria-pressed="false">♡ 3</button>
+                            <a class="button-comments" href="post.html">Comentarios</a>
+                        </p>
+                    </section>
+                </article>
+
+                <article class="post">
+                    <h3>Publicación</h3>
+                    <header class="post-user">
+                        <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <span>Usuario</span>
+                    </header>
+                    <figure class="post-image"><img src="img/postVacio.avif" alt=""></figure>
+                    <section class="post-description">
+                        <p>Descripción de la publicación de ejemplo.</p>
+                    </section>
+                    <footer class="post-actions">
+                        <button class="button-like" type="button" aria-pressed="true">♥ 5</button>
+                        <a class="button-comments" href="post.html">Comentarios</a>
+                    </footer>
+                </article>
+
+                <article class="comment">
+                    <header class="comment-user">
+                        <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <p>Usuario</p>
+                        <time datetime="2026-12-13T10:00">Hace 1 h</time>
+                    </header>
+                    <p>Comentario de ejemplo.</p>
+                </article>
+
+                <ul class="notification-list">
+                    <li class="notification">
+                        <span class="notification-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <article class="notification-content">
+                            <h3>Nueva conexión</h3>
+                            <p>X ha aceptado tu solicitud de contacto.</p>
+                            <time datetime="2026-12-13T10:27">Hace 15 min</time>
+                        </article>
+                    </li>
+                </ul>
+
+                <ul class="chat-list">
+                    <li class="chat">
+                        <span class="chat-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <article class="chat-content">
+                            <h3>Equipo de proyecto</h3>
+                            <p>Ya está disponible el prototipo.</p>
+                            <time datetime="2026-12-13T09:57">Hace 45 min</time>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        <section class="scheme-dark" aria-labelledby="componentes-oscuro-title">
+            <h2 id="componentes-oscuro-title">Modo oscuro</h2>
+
+            <section aria-labelledby="botones-oscuro-title">
+                <h3 id="botones-oscuro-title">Botones</h3>
+                <p>
+                    <button class="button-primary" type="button">Primario</button>
+                    <button class="button-primary" type="button" disabled>Primario desactivado</button>
+                    <button class="button-outline" type="button">Contorno</button>
+                    <button class="button-secondary" type="button">Secundario</button>
+                    <button class="button-generic" type="button">Genérico</button>
+                    <button class="button-horizontal" type="button">Horizontal</button>
+                    <button class="button-sidebar" type="button">Lateral</button>
+                    <button class="button-like" type="button" aria-pressed="false">♡ Like</button>
+                    <button class="button-like" type="button" aria-pressed="true">♥ Like</button>
+                    <a class="button-comments" href="post.html">Comentarios</a>
+                </p>
+            </section>
+
+            <section aria-labelledby="campos-oscuro-title">
+                <h3 id="campos-oscuro-title">Campos</h3>
+                <p class="form-field">
+                    <label for="nombre-oscuro">Nombre</label>
+                    <input type="text" id="nombre-oscuro" name="nombre" value="Usuario">
+                </p>
+                <p class="form-field">
+                    <label for="correo-oscuro">Correo electrónico</label>
+                    <input type="email" id="correo-oscuro" name="correo" value="usuario@" aria-invalid="true" aria-describedby="correo-oscuro-error">
+                    <span class="error-message" id="correo-oscuro-error">Introduce un correo válido.</span>
+                </p>
+                <p class="form-field">
+                    <label for="mensaje-oscuro">Mensaje</label>
+                    <textarea id="mensaje-oscuro" name="mensaje" rows="3">Hola</textarea>
+                </p>
+                <label class="file-upload" for="archivo-oscuro">Subir imagen</label>
+                <input type="file" id="archivo-oscuro" name="archivo" accept="image/png,image/jpeg" hidden>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-oscuro" name="selector-oscuro">
+                    <label for="selector-oscuro">Selector apagado</label>
+                </p>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-oscuro-on" name="selector-oscuro-on" checked>
+                    <label for="selector-oscuro-on">Selector encendido</label>
+                </p>
+                <p>
+                    <input class="selector" type="checkbox" id="selector-oscuro-off" name="selector-oscuro-off" disabled>
+                    <label for="selector-oscuro-off">Selector desactivado</label>
+                </p>
+            </section>
+
+            <section aria-labelledby="tarjetas-oscuro-title">
+                <h3 id="tarjetas-oscuro-title">Tarjetas y avisos</h3>
+                <span class="details">Etiqueta</span>
+
+                <article class="publication-card">
+                    <figure class="publication-image"><img src="img/postVacio.avif" alt=""></figure>
+                    <section class="publication-content">
+                        <h3>Diseñar en equipo</h3>
+                        <p class="publication-meta">Alex García · Categoría: Diseño</p>
+                        <p>Ideas para colaborar mejor en proyectos digitales.</p>
+                        <p class="publication-actions">
+                            <button class="button-like" type="button" aria-pressed="false">♡ 3</button>
+                            <a class="button-comments" href="post.html">Comentarios</a>
+                        </p>
+                    </section>
+                </article>
+
+                <article class="post">
+                    <h3>Publicación</h3>
+                    <header class="post-user">
+                        <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <span>Usuario</span>
+                    </header>
+                    <figure class="post-image"><img src="img/postVacio.avif" alt=""></figure>
+                    <section class="post-description">
+                        <p>Descripción de la publicación de ejemplo.</p>
+                    </section>
+                    <footer class="post-actions">
+                        <button class="button-like" type="button" aria-pressed="true">♥ 5</button>
+                        <a class="button-comments" href="post.html">Comentarios</a>
+                    </footer>
+                </article>
+
+                <article class="comment">
+                    <header class="comment-user">
+                        <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <p>Usuario</p>
+                        <time datetime="2026-12-13T10:00">Hace 1 h</time>
+                    </header>
+                    <p>Comentario de ejemplo.</p>
+                </article>
+
+                <ul class="notification-list">
+                    <li class="notification">
+                        <span class="notification-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <article class="notification-content">
+                            <h3>Nueva conexión</h3>
+                            <p>X ha aceptado tu solicitud de contacto.</p>
+                            <time datetime="2026-12-13T10:27">Hace 15 min</time>
+                        </article>
+                    </li>
+                </ul>
+
+                <ul class="chat-list">
+                    <li class="chat">
+                        <span class="chat-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+                        <article class="chat-content">
+                            <h3>Equipo de proyecto</h3>
+                            <p>Ya está disponible el prototipo.</p>
+                            <time datetime="2026-12-13T09:57">Hace 45 min</time>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+        </section>
+    </section>
+</main>
+</body>
+</html>

@@ -4,13 +4,13 @@
   margin-block-start: var(--espaciado-16);
   border: 1px solid var(--edge);
   border-radius: var(--radio-24);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .comments h2,
 .add-comment h2 {
   padding-block-end: var(--espaciado-12);
-  border-bottom: 1px solid var(--gris-300);
+  border-bottom: 1px solid var(--edge);
   color: var(--title);
   font-size: var(--tamano-de-fuente-16);
 }
@@ -20,7 +20,7 @@
   align-items: flex-start;
   gap: var(--espaciado-12);
   padding-block: var(--espaciado-12);
-  border-top: 1px solid var(--gris-300);
+  border-top: 1px solid var(--edge);
 }
 
 .comment-user {

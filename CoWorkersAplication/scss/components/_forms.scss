@@ -56,7 +56,7 @@
   justify-content: flex-end;
   gap: var(--espaciado-12);
   padding-block-start: var(--espaciado-16);
-  border-top: 1px solid var(--gris-300);
+  border-top: 1px solid var(--edge);
 }
 
 .file-upload {
@@ -73,7 +73,7 @@
 .publication-form-section,
 body > main > section[aria-labelledby="login-title"] {
   padding: var(--espaciado-20);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .register-header,

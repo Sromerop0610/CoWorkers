@@ -5,7 +5,7 @@
   gap: var(--espaciado-16);
   padding: var(--espaciado-20);
   border-bottom: 1px solid var(--edge);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .profile-information > .profile-image {
@@ -50,7 +50,7 @@
   gap: var(--espaciado-8);
   margin-block-start: var(--espaciado-8);
   padding: var(--espaciado-20);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 .profile-page > section[aria-labelledby="about-title"] h2,
@@ -93,7 +93,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--espaciado-8);
   padding: var(--espaciado-12);
-  background-color: var(--color-2);
+  background-color: var(--surface);
 }
 
 #user-publications > article > header,

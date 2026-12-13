@@ -9,7 +9,7 @@ section[aria-labelledby="settings-title"] input[type="checkbox"] {
   padding: 0;
   border: 1px solid var(--primary);
   border-radius: var(--radio-9999);
-  background-color: var(--color-2);
+  background-color: var(--input-background);
   cursor: pointer;
   transition: background-color 160ms ease;
 }
@@ -33,7 +33,7 @@ section[aria-labelledby="settings-title"] input[type="checkbox"]:checked {
 
 input[type="checkbox"].selector:checked::before,
 section[aria-labelledby="settings-title"] input[type="checkbox"]:checked::before {
-  background-color: var(--color-2);
+  background-color: var(--on-primary);
   transform: translateX(1.25rem);
 }
 
