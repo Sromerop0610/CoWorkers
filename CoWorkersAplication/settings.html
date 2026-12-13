@@ -1,11 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Gestiona las preferencias y los datos de tu cuenta de CO-WORKERS.">
+    <title>Ajustes | CO-WORKERS</title>
+    <link rel="stylesheet" href="css/mainCliente.css">
 </head>
 <body>
+<header>
+    <a href="index.html">CO-WORKERS</a>
 
+    <form role="search" action="index.html" method="get">
+        <label for="settings-search">Buscar publicaciones</label>
+        <input type="search" id="settings-search" name="q" placeholder="Buscar">
+    </form>
+
+    <button type="button" aria-label="Opciones de usuario"></button>
+</header>
+
+<main>
+    <aside>
+        <section aria-labelledby="sidebar-profile-title">
+            <h2 id="sidebar-profile-title">Perfil</h2>
+            <span aria-hidden="true"></span>
+            <p>Usuario</p>
+        </section>
+
+        <nav aria-label="Navegación principal">
+            <a href="profile.html">Perfil</a>
+            <a href="newProyect.html">Crear Proyecto</a>
+            <a href="newPost.html">Crear Publicación</a>
+            <a href="settings.html" aria-current="page">Configuración</a>
+        </nav>
+    </aside>
+
+    <section aria-labelledby="settings-title">
+        <header>
+            <h1 id="settings-title">Ajustes</h1>
+            <a href="index.html">Volver al inicio</a>
+        </header>
+
+        <form action="#" method="get">
+            <section aria-labelledby="account-settings-title">
+                <h2 id="account-settings-title">Configuración de tu cuenta</h2>
+                <p>Administra tu perfil, notificaciones y preferencias de la plataforma desde un solo lugar.</p>
+            </section>
+
+            <fieldset>
+                <legend>Información general</legend>
+                <p>
+                    <label for="settings-name">Nombre completo</label>
+                    <input type="text" id="settings-name" name="name" value="Usuario" autocomplete="name">
+                </p>
+                <p>
+                    <label for="settings-email">Correo electrónico</label>
+                    <input type="email" id="settings-email" name="email" value="usuario@coworkers.com" autocomplete="email">
+                </p>
+                <p>
+                    <label for="settings-password">Contraseña</label>
+                    <input type="password" id="settings-password" name="password" placeholder="•••••••••••" autocomplete="current-password">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Notificaciones</legend>
+                <p>
+                    <input type="checkbox" id="notify-email" name="notify-email">
+                    <label for="notify-email">
+                        <strong>Notificaciones por correo electrónico</strong>
+                        <span>Recibe correos sobre respuestas, menciones y actualizaciones importantes.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="notify-app" name="notify-app">
+                    <label for="notify-app">
+                        <strong>Notificaciones en la app</strong>
+                        <span>Recibe alertas push cuando alguien interactúa con tus publicaciones o proyectos.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="notify-weekly" name="notify-weekly">
+                    <label for="notify-weekly">
+                        <strong>Resumen semanal</strong>
+                        <span>Recibe un correo con tus publicaciones, comentarios y actividades destacadas.</span>
+                    </label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Privacidad y visibilidad</legend>
+                <p>
+                    <input type="checkbox" id="public-profile" name="public-profile">
+                    <label for="public-profile">
+                        <strong>Perfil público</strong>
+                        <span>Tu perfil es visible para otros usuarios de la plataforma.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="discoverable-profile" name="discoverable-profile">
+                    <label for="discoverable-profile">
+                        <strong>Aparecer en descubrimiento</strong>
+                        <span>Tu perfil puede aparecer en la sección de usuarios sugeridos.</span>
+                    </label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Seguridad</legend>
+                <p>
+                    <input type="checkbox" id="two-factor" name="two-factor">
+                    <label for="two-factor">
+                        <strong>Autenticación de dos factores</strong>
+                        <span>Exige una verificación adicional al iniciar sesión desde un dispositivo nuevo.</span>
+                    </label>
+                </p>
+                <section aria-labelledby="close-sessions-title">
+                    <h2 id="close-sessions-title">Cerrar sesión en todos los dispositivos</h2>
+                    <p>Cierra todas las sesiones activas y solicita contraseña la próxima vez que inicies sesión.</p>
+                    <button type="button">Cerrar</button>
+                </section>
+            </fieldset>
+
+            <fieldset>
+                <legend>Cuenta</legend>
+                <section aria-labelledby="delete-account-title">
+                    <h2 id="delete-account-title">Eliminar cuenta</h2>
+                    <p>Borra tu cuenta y elimina tus datos personales de la plataforma.</p>
+                    <button type="button">Eliminar</button>
+                </section>
+            </fieldset>
+
+            <footer>
+                <p>Guarda los cambios para aplicar tu configuración.</p>
+                <button type="submit">Guardar cambios</button>
+            </footer>
+        </form>
+    </section>
+
+    <aside>
+        <section aria-labelledby="notifications-title">
+            <h2 id="notifications-title">Notificaciones</h2>
+            <ul>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Nueva conexión</h3>
+                        <p>X ha aceptado tu solicitud de contacto.</p>
+                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Nuevo comentario</h3>
+                        <p>X ha comentado tu publicación «Diseñar en equipo».</p>
+                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Invitación a un proyecto</h3>
+                        <p>Te han invitado a colaborar en un nuevo proyecto.</p>
+                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="chats-title">
+            <h2 id="chats-title"><a href="messages.html">Chats →</a></h2>
+            <ul>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>X</h3>
+                        <p>¿Revisamos la propuesta mañana?</p>
+                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Equipo de proyecto</h3>
+                        <p>Ya está disponible el prototipo.</p>
+                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>X</h3>
+                        <p>Gracias por compartir tus ideas.</p>
+                        <time datetime="2026-12-12">Ayer</time>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </aside>
+</main>
 <script type="module" src="js/sesion.js"></script>
 </body>
 </html>

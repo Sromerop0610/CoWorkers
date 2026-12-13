@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Crea tu cuenta en CO-WORKERS para conectar y colaborar con la comunidad.">
   <title>Crear cuenta | CO-WORKERS</title>
   <link rel="stylesheet" href="css/mainCliente.css">
 </head>
@@ -13,8 +15,9 @@
 <header class="header">
   <a href="index.html" class="logo">CO-WORKERS</a>
 
-  <form class="search">
-    <input type="search" placeholder="Buscar">
+  <form class="search" role="search">
+    <label for="register-search">Buscar publicaciones</label>
+    <input type="search" id="register-search" name="q" placeholder="Buscar">
   </form>
 
   <button class="header-button" aria-label="Opciones de usuario"></button>
@@ -90,7 +93,7 @@
                     pattern="[0-9]{9}"
                     minlength="9"
                     maxlength="9"
-                    autocomplete="tel-national"
+                    autocomplete="tel"
                     aria-describedby="phone-error"
             >
             <span class="error-message" id="phone-error"></span>

@@ -1,11 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Descubre proyectos creativos y encuentra oportunidades para colaborar en CO-WORKERS.">
+    <title>Proyectos | CO-WORKERS</title>
+    <link rel="stylesheet" href="css/mainCliente.css">
 </head>
 <body>
+<header>
+    <a href="index.html">CO-WORKERS</a>
 
+    <form role="search" action="index.html" method="get">
+        <label for="projects-search">Buscar publicaciones</label>
+        <input type="search" id="projects-search" name="q" placeholder="Buscar">
+    </form>
+
+    <button type="button" aria-label="Opciones de usuario"></button>
+</header>
+
+<main>
+    <aside>
+        <section aria-labelledby="sidebar-profile-title">
+            <h2 id="sidebar-profile-title">Perfil</h2>
+            <span aria-hidden="true"></span>
+            <p>Usuario</p>
+        </section>
+
+        <nav aria-label="Navegación principal">
+            <a href="profile.html">Perfil</a>
+            <a href="newProyect.html">Crear Proyecto</a>
+            <a href="newPost.html">Crear Publicación</a>
+            <a href="settings.html">Configuración</a>
+        </nav>
+    </aside>
+
+    <section aria-labelledby="projects-title">
+        <header>
+            <h1 id="projects-title">Proyectos</h1>
+            <p>Descubre ideas y encuentra personas con las que llevarlas a cabo.</p>
+            <a href="newProyect.html">Crear proyecto</a>
+        </header>
+
+        <section aria-labelledby="featured-projects-title">
+            <h2 id="featured-projects-title">Oportunidades para colaborar</h2>
+            <ul>
+                <li>
+                    <article aria-labelledby="project-community-title">
+                        <header>
+                            <h3 id="project-community-title">Plataforma colaborativa</h3>
+                            <a href="messages.html">Ver →</a>
+                        </header>
+                        <p>Un espacio para conectar profesionales y compartir ideas.</p>
+                        <p>Estado del proyecto - tipo de proyecto</p>
+                    </article>
+                </li>
+                <li>
+                    <article aria-labelledby="project-learning-title">
+                        <header>
+                            <h3 id="project-learning-title">Web de comunidad</h3>
+                            <a href="messages.html">Ver →</a>
+                        </header>
+                        <p>Diseño de una web para una comunidad de profesionales.</p>
+                        <p>Estado del proyecto - tipo de proyecto</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </section>
+
+    <aside>
+        <section aria-labelledby="notifications-title">
+            <h2 id="notifications-title">Notificaciones</h2>
+            <ul>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Nueva conexión</h3>
+                        <p>X ha aceptado tu solicitud de contacto.</p>
+                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Nuevo comentario</h3>
+                        <p>X ha comentado tu publicación «Diseñar en equipo».</p>
+                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Invitación a un proyecto</h3>
+                        <p>Te han invitado a colaborar en un nuevo proyecto.</p>
+                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="chats-title">
+            <h2 id="chats-title"><a href="messages.html">Chats →</a></h2>
+            <ul>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>X</h3>
+                        <p>¿Revisamos la propuesta mañana?</p>
+                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>Equipo de proyecto</h3>
+                        <p>Ya está disponible el prototipo.</p>
+                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
+                    </article>
+                </li>
+                <li>
+                    <span aria-hidden="true"></span>
+                    <article>
+                        <h3>X</h3>
+                        <p>Gracias por compartir tus ideas.</p>
+                        <time datetime="2026-12-12">Ayer</time>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </aside>
+</main>
 <script type="module" src="js/sesion.js"></script>
 </body>
 </html>

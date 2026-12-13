@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Presenta un proyecto en CO-WORKERS y encuentra personas con las que colaborar.">
     <title>Crear proyecto | CO-WORKERS</title>
+    <link rel="stylesheet" href="css/mainCliente.css">
 </head>
 <body>
 <header class="header">
@@ -77,7 +80,8 @@
                 <p class="form-field">
                     <label for="collaboration-mode">Modalidad de colaboración *</label>
                     <select id="collaboration-mode" name="collaboration-mode" required>
-                        <option value="remoto">En remoto</option>
+                        <option value="">Selecciona una modalidad</option>
+                        <option value="remoto" selected>En remoto</option>
                         <option value="presencial">Presencial</option>
                         <option value="hibrido">Híbrido</option>
                     </select>
@@ -87,14 +91,14 @@
             <p class="form-field">
                 <label for="project-skills">Habilidades o perfiles que buscas *</label>
                 <input type="text" id="project-skills" name="project-skills"
-                       placeholder="Ej.: Diseño UX/UI, desarrollo frontend..." required>
+                        placeholder="Ej.: diseño UX/UI, desarrollo frontend…" required>
             </p>
 
             <fieldset class="form-field">
                 <legend>Imagen o portada (opcional)</legend>
 
                 <p class="file-upload">
-                    <label for="project-image">Selecciona una imagen para tu proyecto</label>
+                    <label for="project-image">Arrastra una imagen aquí o selecciona una imagen para tu proyecto</label>
                     <input type="file" id="project-image" name="project-image"
                            accept="image/jpeg,image/png">
                     <small>JPG o PNG · Máximo 5 MB</small>
@@ -123,7 +127,7 @@
                     <article class="notification-content">
                         <h3>Nueva conexión</h3>
                         <p>X ha aceptado tu solicitud de contacto.</p>
-                        <time datetime="2026-11-23T13:34">Hace 15 min</time>
+                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
                     </article>
                 </li>
 
@@ -132,7 +136,7 @@
                     <article class="notification-content">
                         <h3>Nuevo comentario</h3>
                         <p>X ha comentado tu publicación “Diseñar en equipo”.</p>
-                        <time datetime="2026-11-23T12:49">Hace 1 h</time>
+                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
                     </article>
                 </li>
 
@@ -141,7 +145,7 @@
                     <article class="notification-content">
                         <h3>Invitación a un proyecto</h3>
                         <p>Te han invitado a colaborar en un nuevo proyecto.</p>
-                        <time datetime="2026-11-23T10:49">Hace 3 h</time>
+                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
                     </article>
                 </li>
             </ul>
@@ -156,9 +160,8 @@
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>¿Revisamos la propuesta mañana?</p>
-                        <time datetime="2026-11-23T13:39">Hace 10 min</time>
-                        </crito</article>
-                </
+                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
+                    </article>
                 </li>
 
                 <li class="chat">
@@ -166,7 +169,7 @@
                     <article class="chat-content">
                         <h3>Equipo de proyecto</h3>
                         <p>Ya está disponible el prototipo.</p>
-                        <time datetime="2026-11-23T13:04">Hace 45 min</time>
+                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
                     </article>
                 </li>
 
@@ -175,7 +178,7 @@
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>Gracias por compartir tus ideas.</p>
-                        <time datetime="2026-11-22">Ayer</time>
+                        <time datetime="2026-12-12">Ayer</time>
                     </article>
                 </li>
             </ul>

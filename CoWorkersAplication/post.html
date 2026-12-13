@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Lee una publicación y comparte feedback con su autor en CO-WORKERS.">
     <title>CO-WORKERS | Publicación</title>
     <link rel="stylesheet" href="css/mainCliente.css">
 </head>
@@ -14,8 +16,9 @@
 <header class="header">
     <a href="index.html" class="logo">CO-WORKERS</a>
 
-    <form class="search">
-        <input type="search" placeholder="Buscar">
+    <form class="search" role="search">
+        <label for="post-search">Buscar publicaciones</label>
+        <input type="search" id="post-search" name="q" placeholder="Buscar">
     </form>
 
     <button class="header-button" aria-label="Opciones de usuario"></button>
@@ -57,13 +60,13 @@
         <article class="post" id="post-detail" aria-labelledby="post-title">
 
             <header class="post-user">
-                <span class="user-image"></span>
+                <span class="user-image" aria-hidden="true"></span>
 
                 <section class="post-user-info">
                     <p class="post-username">Usuario</p>
                 </section>
 
-                <time class="post-time">Hace 2 h</time>
+                <time class="post-time" datetime="2026-11-19T06:23">Hace 2 h</time>
             </header>
 
             <h2 id="post-title">Título Post</h2>
@@ -75,7 +78,13 @@
                 <section class="post-description" aria-label="Descripción de la publicación">
                     <h3>Descripción</h3>
                     <p>
-                        Contenido de la publicación.
+                        Estamos creando un espacio para conectar a profesionales que quieran compartir ideas y desarrollar proyectos en equipo.
+                    </p>
+                    <p>
+                        Buscamos personas de diseño y desarrollo para definir una primera propuesta, organizar las tareas y construir un prototipo. La colaboración será en remoto, con una reunión semanal.
+                    </p>
+                    <p>
+                        ¿Te gustaría participar? Cuéntanos tu experiencia y qué te gustaría aportar en los comentarios.
                     </p>
                 </section>
 
@@ -97,13 +106,12 @@
 
                 <header class="comment-user">
                     <span class="user-image"></span>
-                    <p>Usuario</p>
-                    <time>Hace 20 minutos</time>
+                    <p>X</p>
+                    <time datetime="2026-11-19T08:03">Hace 20 minutos</time>
                 </header>
 
                 <p class="comment-text">
-                    Soy desarrollador frontend. ¿Tenéis una fecha prevista para empezar?
-                    Me gustaría colaborar en el prototipo.
+                    Soy desarrollador frontend. ¿Tenéis una fecha prevista para empezar? Me gustaría colaborar en el prototipo.
                 </p>
 
             </article>
@@ -112,13 +120,12 @@
 
                 <header class="comment-user">
                     <span class="user-image"></span>
-                    <p>Usuario</p>
-                    <time>Hace 45 minutos</time>
+                    <p>X</p>
+                    <time datetime="2026-11-19T07:38">Hace 45 minutos</time>
                 </header>
 
                 <p class="comment-text">
-                    ¡Me interesa! Soy diseñadora UX/UI y puedo ayudar con la
-                    investigación y las primeras pantallas.
+                    ¡Me interesa! Soy diseñadora UX/UI y puedo ayudar con la investigación y las primeras pantallas.
                 </p>
 
             </article>
@@ -165,32 +172,32 @@
             <ul class="notification-list">
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Nueva conexión</h3>
                         <p>X ha aceptado tu solicitud de contacto.</p>
-                        <time datetime="2026-11-19T08:23">Hace 15 min</time>
+                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
                     </article>
                 </li>
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Nuevo comentario</h3>
                         <p>X ha comentado tu publicación «Diseñar en equipo».</p>
-                        <time datetime="2026-11-19T07:38">Hace 1 h</time>
+                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
                     </article>
                 </li>
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Invitación a un proyecto</h3>
                         <p>Te han invitado a colaborar en un nuevo proyecto.</p>
-                        <time datetime="2026-11-19T05:38">Hace 3 h</time>
+                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
                     </article>
                 </li>
 
@@ -207,32 +214,32 @@
             <ul class="chat-list">
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>¿Revisamos la propuesta mañana?</p>
-                        <time datetime="2026-11-19T08:28">Hace 10 min</time>
+                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
                     </article>
                 </li>
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>Equipo de proyecto</h3>
                         <p>Ya está disponible el prototipo.</p>
-                        <time datetime="2026-11-19T07:53">Hace 45 min</time>
+                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
                     </article>
                 </li>
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>Gracias por compartir tus ideas.</p>
-                        <time datetime="2026-11-18">Ayer</time>
+                        <time datetime="2026-12-12">Ayer</time>
                     </article>
                 </li>
 

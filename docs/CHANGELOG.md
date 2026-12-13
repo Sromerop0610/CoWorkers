@@ -14,3 +14,7 @@ Para el desarrollo de la órbita 2 he usado las siguientes IA's:
 - Chatgpt: he usado esta IA para entender y aprender algunas cosas que no me quedaban muy claras con la documentación de la órbita sobre Figma
 - IA de figma: he usado el asistente de figma para la generación de textos.
 - Stitch: he usado stitch para ver opciones y diseños que podría tener mi página. También para el apartado que pidió el profesor en clase de generar un inicio de móvil y de escritorio con stitch, aunque finalmente no hice caso a esos dos diseños
+
+## 2026-12-13 · HTML de la Órbita 3
+
+- ChatGPT (OpenCode): apoyo para completar las páginas de mensajes, proyectos y configuración; revisar la semántica y accesibilidad de los formularios; y corregir los errores de marcado detectados por el validador W3C. En la revisión se retiraron las clases CSS nuevas no solicitadas.

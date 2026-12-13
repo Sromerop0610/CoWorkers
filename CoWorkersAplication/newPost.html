@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Crea una publicación para compartir ideas y avances con la comunidad de CO-WORKERS.">
     <title>Crear publicación | CO-WORKERS</title>
     <link rel="stylesheet" href="css/mainCliente.css">
 </head>
@@ -14,7 +16,7 @@
 <header class="header">
     <a href="index.html" class="logo">CO-WORKERS</a>
 
-    <form class="search">
+    <form class="search" role="search">
         <label class="visually-hidden" for="buscar">Buscar</label>
         <input type="search" id="buscar" name="q" placeholder="Buscar">
     </form>
@@ -55,9 +57,7 @@
 
 
         <!-- FORMULARIO DE PUBLICACIÓN -->
-        <section class="publication-form-section" aria-labelledby="form-title">
-
-            <h2 id="form-title">Nueva publicación</h2>
+        <section class="publication-form-section" aria-label="Formulario de nueva publicación">
 
             <form
                     class="publication-form"
@@ -67,14 +67,14 @@
             >
 
                 <!-- INFORMACIÓN DEL USUARIO -->
-                <section class="publisher" aria-label="Usuario que publica">
-                    <span class="profile-image"></span>
+                <header class="publisher">
+                    <span class="profile-image" aria-hidden="true"></span>
 
-                    <section class="publisher-content" aria-label="Datos del usuario">
-                        <h3>Usuario</h3>
+                    <section class="publisher-content" aria-labelledby="publisher-name">
+                        <h2 id="publisher-name">Usuario</h2>
                         <p>Publicando como Usuario</p>
                     </section>
-                </section>
+                </header>
 
                 <p class="form-help">
                     Comparte una idea con la comunidad. Los campos con * son obligatorios.
@@ -82,9 +82,8 @@
 
 
                 <!-- TÍTULO -->
-                <section class="form-field" aria-labelledby="publication-title-label">
-
-                    <h3 id="publication-title-label">Título *</h3>
+                <fieldset class="form-field">
+                    <legend><label id="publication-title-label" for="publication-title">Título *</label></legend>
 
                     <input
                             type="text"
@@ -102,41 +101,29 @@
                             id="publication-title-error"
                     ></span>
 
-                </section>
+                </fieldset>
 
 
                 <!-- CATEGORÍA -->
-                <section class="form-field" aria-labelledby="publication-category-label">
-
-                    <h3 id="publication-category-label">Categoría *</h3>
-
-                    <select
-                            id="publication-category"
-                            name="publication-category"
-                            required
-                            aria-describedby="publication-category-error"
-                    >
+                <fieldset class="form-field" hidden>
+                    <legend>Categoría interna de la publicación</legend>
+                    <label id="publication-category-label" for="publication-category">Categoría</label>
+                    <select id="publication-category" name="publication-category" required aria-describedby="publication-category-error">
                         <option value="">Selecciona una categoría</option>
-                        <option value="idea">Compartir una idea</option>
+                        <option value="idea" selected>Compartir una idea</option>
                         <option value="collaboration">Buscar colaboración</option>
                         <option value="project">Mostrar un proyecto</option>
                         <option value="question">Hacer una pregunta</option>
                         <option value="experience">Compartir una experiencia</option>
                         <option value="other">Otros</option>
                     </select>
-
-                    <span
-                            class="error-message"
-                            id="publication-category-error"
-                    ></span>
-
-                </section>
+                    <span class="error-message" id="publication-category-error"></span>
+                </fieldset>
 
 
                 <!-- DESCRIPCIÓN -->
-                <section class="form-field" aria-labelledby="publication-content-label">
-
-                    <h3 id="publication-content-label">Descripción o contenido *</h3>
+                <fieldset class="form-field">
+                    <legend><label id="publication-content-label" for="publication-content">Descripción o contenido *</label></legend>
 
                     <textarea
                             id="publication-content"
@@ -144,7 +131,7 @@
                             rows="6"
                             minlength="20"
                             maxlength="1000"
-                            placeholder="¿Qué te gustaría compartir? Desarrolla tu idea, cuenta tus avances o plantea una pregunta..."
+                            placeholder="¿Qué te gustaría compartir? Desarrolla tu idea, cuenta tus avances o plantea una pregunta…"
                             required
                             aria-describedby="publication-content-error publication-content-counter"
                     ></textarea>
@@ -162,16 +149,15 @@
                         0 / 1000 caracteres (mínimo 20)
                     </p>
 
-                </section>
+                </fieldset>
 
 
                 <!-- IMAGEN -->
-                <section class="form-field" aria-labelledby="publication-image-label">
-
-                    <h3 id="publication-image-label">Imagen (opcional)</h3>
-
-                    <section class="file-upload" aria-label="Subir imagen">
-                        <p>Selecciona una imagen para acompañar tu publicación.</p>
+                <fieldset class="form-field">
+                    <legend id="publication-image-label">Imagen (opcional)</legend>
+                    <p class="file-upload">
+                        <span>Arrastra una imagen aquí o</span>
+                        <label for="publication-image">Seleccionar imagen</label>
 
                         <input
                                 type="file"
@@ -181,23 +167,19 @@
                                 aria-describedby="publication-image-error"
                         >
 
-                        <p class="upload-help">
-                            JPG o PNG · Máximo 5 MB
-                        </p>
+                        <span class="upload-help">JPG o PNG · Máximo 5 MB</span>
 
                         <span
                                 class="error-message"
                                 id="publication-image-error"
                         ></span>
-                    </section>
-
-                </section>
+                    </p>
+                </fieldset>
 
 
                 <!-- VISIBILIDAD -->
-                <section class="form-field" aria-labelledby="visibility-label">
-
-                    <h3 id="visibility-label">Visibilidad</h3>
+                <fieldset class="form-field">
+                    <legend><label id="visibility-label" for="visibility">Visibilidad</label></legend>
 
                     <select id="visibility" name="visibility">
                         <option value="public">Pública · Toda la comunidad</option>
@@ -206,10 +188,10 @@
                     </select>
 
                     <p class="form-help">
-                        Elige quién podrá ver tu publicación.
+                        Tu publicación aparecerá en el feed de CO-WORKERS.
                     </p>
 
-                </section>
+                </fieldset>
 
 
                 <!-- BOTONES -->
@@ -245,32 +227,32 @@
             <ul class="notification-list">
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Nueva conexión</h3>
                         <p>X ha aceptado tu solicitud de contacto.</p>
-                        <time datetime="2026-11-23T13:34">Hace 15 min</time>
+                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
                     </article>
                 </li>
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Nuevo comentario</h3>
                         <p>X ha comentado tu publicación «Diseñar en equipo».</p>
-                        <time datetime="2026-11-23T12:49">Hace 1 h</time>
+                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
                     </article>
                 </li>
 
                 <li class="notification">
-                    <span class="notification-image"></span>
+                    <span class="notification-image" aria-hidden="true"></span>
 
                     <article class="notification-content">
                         <h3>Invitación a un proyecto</h3>
                         <p>Te han invitado a colaborar en un nuevo proyecto.</p>
-                        <time datetime="2026-11-23T10:49">Hace 3 h</time>
+                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
                     </article>
                 </li>
 
@@ -289,32 +271,32 @@
             <ul class="chat-list">
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>¿Revisamos la propuesta mañana?</p>
-                        <time datetime="2026-11-23T13:39">Hace 10 min</time>
+                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
                     </article>
                 </li>
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>Equipo de proyecto</h3>
                         <p>Ya está disponible el prototipo.</p>
-                        <time datetime="2026-11-23T13:04">Hace 45 min</time>
+                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
                     </article>
                 </li>
 
                 <li class="chat">
-                    <span class="chat-image"></span>
+                    <span class="chat-image" aria-hidden="true"></span>
 
                     <article class="chat-content">
                         <h3>X</h3>
                         <p>Gracias por compartir tus ideas.</p>
-                        <time datetime="2026-11-22">Ayer</time>
+                        <time datetime="2026-12-12">Ayer</time>
                     </article>
                 </li>
 
