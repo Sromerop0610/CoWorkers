@@ -1,0 +1,28 @@
+@use "../tools/tools" as tools;
+
+.button-sidebar {
+  display: flex;
+  inline-size: min(17.25rem, 100%);
+  min-block-size: 7.875rem;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-8);
+  border-radius: var(--radio-24);
+  background-color: var(--button);
+  color: var(--on-secondary);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-24);
+  font-weight: var(--peso-de-fuente-semibold);
+  text-align: center;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--hover);
+    color: var(--on-hover);
+  }
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+}

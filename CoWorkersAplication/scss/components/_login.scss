@@ -1,0 +1,96 @@
+body > main > section[aria-labelledby="platform-name"],
+body > main > section[aria-labelledby="login-title"] {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+body > main > section[aria-labelledby="platform-name"] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaciado-8);
+}
+
+body > main > section[aria-labelledby="platform-name"] > p {
+  max-inline-size: 22rem;
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-20);
+  line-height: 1.3;
+}
+
+body > main > section[aria-labelledby="platform-name"] > p:last-child {
+  color: var(--sub-title);
+}
+
+body > main > figure[aria-label="Imagen de presentación de CO-WORKERS"] {
+  inline-size: min(100%, 27.9375rem);
+  aspect-ratio: 447 / 455;
+  align-self: center;
+  justify-self: center;
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-24);
+  background-color: var(--gris-200);
+}
+
+body > main > section[aria-labelledby="login-title"] {
+  align-self: center;
+  padding: var(--espaciado-20);
+  background-color: var(--color-2);
+}
+
+#login-form {
+  inline-size: min(100%, 25rem);
+  padding: var(--espaciado-20);
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-24);
+  background-color: var(--color-2);
+}
+
+body > main > section[aria-labelledby="login-title"] h2 {
+  font-size: var(--tamano-de-fuente-32);
+  font-weight: var(--peso-de-fuente-medium);
+}
+
+#login-form fieldset {
+  display: grid;
+  gap: var(--espaciado-4);
+  padding: 0;
+  border: 0;
+}
+
+#login-form legend {
+  margin-block-end: var(--espaciado-8);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+#login-form label {
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+#login-form input {
+  inline-size: 100%;
+}
+
+#login-form [role="alert"] {
+  min-block-size: 1rem;
+  color: var(--error);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+#login-form #login-error {
+  color: var(--text);
+}
+
+@media (max-width: 47.999rem) {
+  body > main > figure[aria-label="Imagen de presentación de CO-WORKERS"] {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 89.999rem) {
+  body > main > section[aria-labelledby="login-title"] {
+    grid-column: 1 / -1;
+  }
+}

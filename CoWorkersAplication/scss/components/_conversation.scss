@@ -1,0 +1,73 @@
+.chats,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-24);
+  background-color: var(--color-2);
+}
+
+.chats > h2,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > h2 {
+  display: flex;
+  min-block-size: 4.375rem;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaciado-16);
+  border-bottom: 1px solid var(--gris-700);
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-20);
+  font-weight: var(--peso-de-fuente-regular);
+}
+
+.chats > h2 a,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chat-list,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul {
+  display: grid;
+  gap: 0;
+  padding-inline: var(--espaciado-16);
+  list-style: none;
+}
+
+.chat,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaciado-12);
+  padding-block: var(--espaciado-16);
+  border-bottom: 1px solid var(--gris-300);
+}
+
+.chat-content,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article {
+  display: flex;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--espaciado-4);
+}
+
+.chat-content h3,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article h3 {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-16);
+  font-weight: var(--peso-de-fuente-medium);
+}
+
+.chat-content p,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article p {
+  color: var(--text);
+  font-family: var(--tipografia-font-2), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-14);
+  line-height: 1.43;
+}
+
+.chat-content time,
+body > main > aside:last-child > section[aria-labelledby="chats-title"] > ul > li > article time {
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-12);
+}

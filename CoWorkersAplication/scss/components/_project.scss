@@ -1,0 +1,81 @@
+section[aria-labelledby="projects-title"] > header {
+  display: flex;
+  min-block-size: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-16);
+  padding: var(--espaciado-16) var(--espaciado-20);
+  background-color: var(--header);
+}
+
+section[aria-labelledby="projects-title"] > header h1 {
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-24);
+}
+
+section[aria-labelledby="projects-title"] > header p {
+  color: var(--text);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+section[aria-labelledby="projects-title"] > section[aria-labelledby="featured-projects-title"] {
+  padding: var(--espaciado-20);
+}
+
+#featured-projects-title {
+  margin-block-end: var(--espaciado-12);
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-20);
+}
+
+section[aria-labelledby="projects-title"] > section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--espaciado-8);
+  padding: 0;
+  list-style: none;
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article {
+  display: flex;
+  inline-size: min(100%, 21.625rem);
+  min-block-size: 8.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-12);
+  border: 1px solid var(--gris-500);
+  background-color: var(--color-2);
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article > header {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-8);
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article h3 {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-18);
+  font-weight: var(--peso-de-fuente-semibold);
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article p {
+  color: var(--text);
+  font-family: var(--tipografia-font-2), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-16);
+  line-height: 1.3;
+}
+
+section[aria-labelledby="projects-title"] > section > ul > li > article p:last-child {
+  color: var(--sub-title);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-12);
+}

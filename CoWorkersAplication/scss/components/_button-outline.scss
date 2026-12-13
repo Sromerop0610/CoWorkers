@@ -1,0 +1,27 @@
+@use "../tools/tools" as tools;
+
+.button-outline,
+section[aria-labelledby="settings-title"] fieldset > section > button {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--espaciado-20);
+  border: 1px solid var(--primary);
+  border-radius: var(--radio-8);
+  background-color: transparent;
+  color: var(--primary);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-14);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &:hover {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+}

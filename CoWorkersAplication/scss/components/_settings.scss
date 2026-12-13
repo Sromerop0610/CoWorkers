@@ -1,0 +1,133 @@
+section[aria-labelledby="settings-title"] {
+  min-inline-size: 0;
+  background-color: var(--background);
+}
+
+section[aria-labelledby="settings-title"] > header {
+  display: flex;
+  min-block-size: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-16);
+  padding: var(--espaciado-16) var(--espaciado-20);
+  background-color: var(--header);
+}
+
+section[aria-labelledby="settings-title"] > header h1 {
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-24);
+}
+
+section[aria-labelledby="settings-title"] > header a {
+  color: var(--text);
+}
+
+section[aria-labelledby="settings-title"] > form {
+  display: grid;
+  gap: var(--espaciado-20);
+  padding: var(--espaciado-20);
+  background-color: var(--color-2);
+}
+
+section[aria-labelledby="settings-title"] > form > section[aria-labelledby="account-settings-title"] {
+  display: grid;
+  gap: var(--espaciado-8);
+}
+
+#account-settings-title {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-24);
+}
+
+section[aria-labelledby="settings-title"] > form > section[aria-labelledby="account-settings-title"] p {
+  color: var(--text);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+section[aria-labelledby="settings-title"] fieldset {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--espaciado-8);
+  padding: 0;
+  border: 0;
+}
+
+section[aria-labelledby="settings-title"] fieldset > legend {
+  margin-block-end: var(--espaciado-4);
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-16);
+  font-weight: var(--peso-de-fuente-semibold);
+}
+
+section[aria-labelledby="settings-title"] fieldset:first-of-type > p {
+  display: grid;
+  gap: var(--espaciado-4);
+}
+
+section[aria-labelledby="settings-title"] fieldset:first-of-type label {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+section[aria-labelledby="settings-title"] fieldset:first-of-type input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  border-color: var(--sub-title);
+  color: var(--text);
+}
+
+section[aria-labelledby="settings-title"] fieldset:not(:first-of-type) > p {
+  display: flex;
+  min-block-size: 4.1875rem;
+  align-items: center;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-12);
+  border: 1px solid var(--gris-700);
+}
+
+section[aria-labelledby="settings-title"] fieldset:not(:first-of-type) > p > label {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--espaciado-4);
+  color: var(--gris-900);
+}
+
+section[aria-labelledby="settings-title"] fieldset:not(:first-of-type) strong {
+  font-size: var(--tamano-de-fuente-14);
+}
+
+section[aria-labelledby="settings-title"] fieldset:not(:first-of-type) label span {
+  color: var(--gris-600);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+section[aria-labelledby="settings-title"] fieldset > section {
+  padding-block: var(--espaciado-12);
+}
+
+section[aria-labelledby="settings-title"] fieldset > section h2 {
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-16);
+}
+
+section[aria-labelledby="settings-title"] fieldset > section p {
+  margin-block: var(--espaciado-8);
+  color: var(--gris-600);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+section[aria-labelledby="settings-title"] form > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-12);
+  padding-block-start: var(--espaciado-16);
+  border-top: 1px solid var(--gris-300);
+}
+
+section[aria-labelledby="settings-title"] form > footer p {
+  margin-inline-end: auto;
+  color: var(--gris-600);
+  font-size: var(--tamano-de-fuente-12);
+}

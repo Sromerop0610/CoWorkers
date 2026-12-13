@@ -1,0 +1,18 @@
+@use "../tools/tools" as tools;
+
+.button-horizontal {
+  display: inline-flex;
+  inline-size: min(11.25rem, 100%);
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--gris-900);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-20);
+  text-align: center;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+}

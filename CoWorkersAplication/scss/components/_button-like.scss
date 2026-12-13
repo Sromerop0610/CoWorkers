@@ -1,0 +1,17 @@
+.button-like,
+.post-actions button {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  gap: var(--espaciado-8);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--title);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-16);
+}
+
+.button-like[aria-pressed="true"] {
+  color: var(--details);
+}

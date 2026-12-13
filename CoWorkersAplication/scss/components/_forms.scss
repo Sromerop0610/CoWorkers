@@ -1,0 +1,110 @@
+.form-field,
+.project-form > p {
+  display: grid;
+  gap: var(--espaciado-8);
+}
+
+.form-field,
+.project-form > fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-field label,
+.project-form label,
+#register-form label,
+#login-form label,
+#comment-form label {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-14);
+  font-weight: var(--peso-de-fuente-medium);
+}
+
+.form-field input:not([type="checkbox"]),
+.form-field select,
+.form-field textarea,
+.project-form input:not([type="checkbox"]),
+.project-form select,
+.project-form textarea,
+#register-form input:not([type="checkbox"]),
+#register-form select,
+#register-form textarea,
+#login-form input:not([type="checkbox"]),
+#comment-form textarea {
+  inline-size: 100%;
+}
+
+.form-help,
+.form-note,
+.form-introduction,
+.upload-help,
+.character-counter {
+  color: var(--text);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espaciado-12);
+  padding-block-start: var(--espaciado-16);
+  border-top: 1px solid var(--gris-300);
+}
+
+.file-upload {
+  display: grid;
+  justify-items: center;
+  gap: var(--espaciado-8);
+  inline-size: 100%;
+  padding: var(--espaciado-16);
+  border: 1px dashed var(--edge);
+  color: var(--text);
+}
+
+.register-container,
+.publication-form-section,
+body > main > section[aria-labelledby="login-title"] {
+  padding: var(--espaciado-20);
+  background-color: var(--color-2);
+}
+
+.register-header,
+.register-footer {
+  display: grid;
+  gap: var(--espaciado-8);
+}
+
+#register-form,
+#login-form,
+#comment-form,
+.publication-form,
+.project-form {
+  display: grid;
+  gap: var(--espaciado-16);
+}
+
+form#publication-form > fieldset[hidden] {
+  display: none;
+}
+
+form#publication-form > fieldset:not([hidden]) > legend {
+  margin-block-end: var(--espaciado-8);
+  font-weight: var(--peso-de-fuente-medium);
+}
+
+form#publication-form > fieldset:not([hidden]) > legend label {
+  font-weight: inherit;
+}
+
+form#publication-form > fieldset > .error-message,
+form#publication-form > fieldset > .character-counter {
+  display: block;
+}

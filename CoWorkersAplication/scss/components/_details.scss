@@ -1,0 +1,19 @@
+.details,
+section[aria-labelledby="about-title"] ul li {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--espaciado-4) var(--espaciado-12);
+  border: 1px solid var(--edge);
+  background-color: var(--hover);
+  color: var(--on-hover);
+  font-size: var(--tamano-de-fuente-14);
+  white-space: nowrap;
+}
+
+section[aria-labelledby="about-title"] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaciado-8);
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,300 @@
+section[aria-labelledby="messages-title"] {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--espaciado-8);
+}
+
+section[aria-labelledby="messages-title"] > header {
+  display: flex;
+  min-block-size: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-12);
+  padding-inline: var(--espaciado-20);
+  background-color: var(--header);
+}
+
+section[aria-labelledby="messages-title"] > header h1 {
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-24);
+  font-weight: var(--peso-de-fuente-semibold);
+}
+
+section[aria-label="Conversaciones y chat abierto"] {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(17rem, 20.625rem) minmax(0, 1fr);
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-8);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background-color: var(--color-2);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > h2 {
+  padding: var(--espaciado-16);
+  border-bottom: 1px solid var(--edge);
+  color: var(--edge);
+  font-size: var(--tamano-de-fuente-20);
+  font-weight: var(--peso-de-fuente-regular);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > button {
+  min-block-size: 2.75rem;
+  margin: var(--espaciado-8) var(--espaciado-12);
+  padding-inline: var(--espaciado-8);
+  border: 1px solid var(--edge);
+  background-color: var(--color-2);
+  color: var(--edge);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > form {
+  display: flex;
+  padding: var(--espaciado-12);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > form input {
+  inline-size: 100%;
+  min-block-size: 2.375rem;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > nav {
+  display: flex;
+  gap: var(--espaciado-8);
+  padding-inline: var(--espaciado-12);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > nav button {
+  min-block-size: 1.8125rem;
+  padding-inline: var(--espaciado-12);
+  border: 1px solid var(--edge);
+  background-color: transparent;
+  color: var(--edge);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > nav button[aria-pressed="true"] {
+  background-color: var(--hover);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > nav button:focus-visible,
+section[aria-label="Conversaciones y chat abierto"] > aside > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul {
+  display: grid;
+  gap: 0;
+  margin-block-start: var(--espaciado-12);
+  padding: 0;
+  list-style: none;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button {
+  display: flex;
+  inline-size: 100%;
+  min-block-size: 6.25rem;
+  align-items: flex-start;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-16);
+  border-bottom: 1px solid var(--gris-300);
+  background-color: var(--color-2);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  text-align: start;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button:hover,
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button:focus-visible,
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button[aria-current="true"] {
+  background-color: var(--hover);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span[aria-hidden="true"] {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  flex: 0 0 2.25rem;
+  border-radius: 50%;
+  background-color: var(--details);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span:not([aria-hidden="true"]) {
+  display: grid;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espaciado-4) var(--espaciado-8);
+  text-align: start;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span:not([aria-hidden="true"]) > span:first-child {
+  overflow: hidden;
+  color: var(--title);
+  font-weight: var(--peso-de-fuente-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button time {
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button > span:not([aria-hidden="true"]) > span:nth-of-type(2) {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-family: var(--tipografia-font-2), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-14);
+  line-height: 1.4;
+}
+
+section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button [role="img"] {
+  grid-column: 2;
+  grid-row: 2;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--radio-9999);
+  background-color: var(--details);
+  color: var(--color-2);
+  font-size: var(--tamano-de-fuente-12);
+  text-align: center;
+}
+
+#open-conversation {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--gris-900);
+  background-color: var(--color-2);
+}
+
+#open-conversation > header {
+  display: flex;
+  min-block-size: 5.5rem;
+  align-items: center;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-20);
+  border-bottom: 1px solid var(--edge);
+}
+
+#open-conversation > header h2 {
+  color: var(--gris-900);
+  font-size: var(--tamano-de-fuente-20);
+}
+
+#open-conversation > header a {
+  margin-inline-start: auto;
+  color: var(--text);
+}
+
+#open-conversation > section[aria-labelledby="related-project-title"] {
+  display: flex;
+  min-block-size: 3rem;
+  align-items: center;
+  gap: var(--espaciado-12);
+  padding-inline: var(--espaciado-20);
+  background-color: var(--header);
+}
+
+#related-project-title {
+  flex: 1 1 auto;
+  color: var(--on-hover);
+  font-size: var(--tamano-de-fuente-14);
+  font-weight: var(--peso-de-fuente-regular);
+}
+
+#open-conversation > section[aria-labelledby="related-project-title"] > a {
+  color: var(--text);
+}
+
+#open-conversation > p {
+  margin: var(--espaciado-12) auto;
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-14);
+}
+
+#open-conversation > ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-16) var(--espaciado-20);
+  list-style: none;
+}
+
+#open-conversation > ol > li {
+  display: flex;
+}
+
+#open-conversation > ol > li:nth-child(even) {
+  justify-content: flex-end;
+}
+
+#open-conversation > ol > li > article {
+  display: grid;
+  max-inline-size: min(85%, 29.75rem);
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-12);
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-8);
+  background-color: var(--surface);
+  color: var(--title);
+}
+
+#open-conversation > ol > li:nth-child(even) > article {
+  border-color: var(--button);
+  background-color: var(--button);
+  color: var(--on-secondary);
+}
+
+#open-conversation > ol > li > article p {
+  font-size: var(--tamano-de-fuente-14);
+  line-height: 1.45;
+}
+
+#open-conversation > ol > li > article time,
+#open-conversation > ol > li > article footer {
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-12);
+  text-align: end;
+}
+
+#open-conversation > ol > li > article > section[aria-label="Archivo adjunto"] {
+  display: grid;
+  gap: var(--espaciado-4);
+  padding: var(--espaciado-8);
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-8);
+  background-color: var(--background);
+}
+
+#open-conversation > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-16);
+  border-top: 1px solid var(--edge);
+}
+
+#open-conversation > form label,
+#open-conversation > form p {
+  grid-column: 1 / -1;
+  color: var(--sub-title);
+  font-size: var(--tamano-de-fuente-12);
+}
+
+#open-conversation > form textarea {
+  min-block-size: 3.125rem;
+}
+
+@media (max-width: 47.999rem) {
+  section[aria-label="Conversaciones y chat abierto"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

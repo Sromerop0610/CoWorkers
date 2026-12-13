@@ -1,0 +1,21 @@
+@use "../tools/tools" as tools;
+
+.button-secondary {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--text);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-16);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--title);
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+  }
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+}

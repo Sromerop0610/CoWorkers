@@ -1,0 +1,17 @@
+.button-comments,
+.post-actions a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  gap: var(--espaciado-8);
+  color: var(--title);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-16);
+  text-decoration: none;
+}
+
+.button-comments:focus-visible,
+.post-actions a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

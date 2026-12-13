@@ -1,0 +1,25 @@
+@use "../tools/tools" as tools;
+
+.button-generic {
+  display: inline-flex;
+  min-block-size: 2.4375rem;
+  align-items: center;
+  padding: var(--espaciado-10, var(--espaciado-8)) var(--espaciado-12);
+  border: 1px solid var(--edge);
+  background-color: transparent;
+  color: var(--edge);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-16);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &:hover {
+    border-color: var(--details);
+    background-color: var(--details);
+    color: var(--title);
+  }
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+}

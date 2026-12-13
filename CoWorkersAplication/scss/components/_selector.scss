@@ -1,0 +1,50 @@
+input[type="checkbox"].selector,
+section[aria-labelledby="settings-title"] input[type="checkbox"] {
+  inline-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  block-size: 1.5rem;
+  min-block-size: 1.5rem;
+  flex: 0 0 2.75rem;
+  appearance: none;
+  padding: 0;
+  border: 1px solid var(--primary);
+  border-radius: var(--radio-9999);
+  background-color: var(--color-2);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+input[type="checkbox"].selector::before,
+section[aria-labelledby="settings-title"] input[type="checkbox"]::before {
+  display: block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0.125rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+  content: "";
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+input[type="checkbox"].selector:checked,
+section[aria-labelledby="settings-title"] input[type="checkbox"]:checked {
+  background-color: var(--primary);
+}
+
+input[type="checkbox"].selector:checked::before,
+section[aria-labelledby="settings-title"] input[type="checkbox"]:checked::before {
+  background-color: var(--color-2);
+  transform: translateX(1.25rem);
+}
+
+input[type="checkbox"].selector:focus-visible,
+section[aria-labelledby="settings-title"] input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--hover);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"].selector:disabled,
+section[aria-labelledby="settings-title"] input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

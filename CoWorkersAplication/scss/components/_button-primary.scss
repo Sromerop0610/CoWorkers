@@ -1,0 +1,39 @@
+@use "../tools/tools" as tools;
+
+.button-primary,
+.button-principal,
+section[aria-labelledby="projects-title"] > header > a,
+form button[type="submit"],
+#login-form button[type="submit"],
+#message-text + button[type="submit"] {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaciado-8);
+  padding-inline: var(--espaciado-20);
+  border: 1px solid var(--primary);
+  border-radius: var(--radio-8);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--tipografia-font-1), Arial, sans-serif;
+  font-size: var(--tamano-de-fuente-14);
+  font-weight: var(--peso-de-fuente-medium);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+
+  &:hover {
+    border-color: var(--secondary);
+    background-color: var(--secondary);
+    color: var(--on-secondary);
+  }
+
+  &:focus-visible {
+    @include tools.focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
