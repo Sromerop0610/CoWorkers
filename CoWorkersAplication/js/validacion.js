@@ -127,7 +127,20 @@ if (formularioRegistro) {
 
     const campoNombre = document.querySelector("#username");
     const campoCorreo = document.querySelector("#email");
+
+    const correoGuardado = localStorage.getItem("correoUsuario");
+
+    if (correoGuardado) {
+        campoCorreo.value = correoGuardado;
+    }
+
     const campoPrefijo = document.querySelector("#phone-prefix");
+
+    const prefijoGuardado = localStorage.getItem("prefijoTelefono");
+
+    if (prefijoGuardado) {
+        campoPrefijo.value = prefijoGuardado;
+    }
     const campoTelefono = document.querySelector("#phone");
     const campoFecha = document.querySelector("#birthdate");
     const campoCondiciones = document.querySelector("#terms");
@@ -150,6 +163,14 @@ if (formularioRegistro) {
             console.error("No se pudo consultar la cuenta activa:", error);
         }
     }
+
+    campoPrefijo.addEventListener("change", () => {
+        localStorage.setItem("prefijoTelefono", campoPrefijo.value);
+
+        if (camposTocados.has(campoTelefono)) {
+            mostrarErrorRegistro(campoTelefono);
+        }
+    });
 
     // Si la sesión apunta a un usuario que ya no existe, se cierra.
     if (usuarioActivo && (!usuarioEnEdicion || errorUsuario?.message.includes("404"))) {
@@ -244,7 +265,7 @@ if (formularioRegistro) {
         // Correo electrónico.
         if (campo.id === "email" && valor) {
 
-            const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const formatoEmail = /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
             if (!formatoEmail.test(valor)) {
                 return "Introduce un correo electrónico válido.";
@@ -471,6 +492,8 @@ if (formularioRegistro) {
             };
 
             await crear(nuevoUsuario);
+
+            localStorage.setItem("correoUsuario", email);
 
             // Mostrar confirmación del registro.
             let mensajeExito = document.querySelector("#register-success");

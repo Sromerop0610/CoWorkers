@@ -7,7 +7,24 @@ import {
     mostrarDetallePublicacion,
     buscarPublicaciones,
     mostrarMensaje,
+    pintarEnlaces
 } from "./ui.js";
+
+const enlacesMenu = [
+    { texto: "Perfil", ruta: "profile.html" },
+    { texto: "Crear Proyecto", ruta: "newProyect.html" },
+    { texto: "Crear Publicación", ruta: "newPost.html" },
+    { texto: "Configuración", ruta: "settings.html" }
+];
+
+const enlacesFeed = [
+    { texto: "Para ti", ruta: "index.html" },
+    { texto: "Siguiendo", ruta: "#" },
+    { texto: "Proyectos", ruta: "#" }
+];
+
+pintarEnlaces(document.querySelector("nav.main-navigation"), enlacesMenu);
+pintarEnlaces(document.querySelector("nav.feed-navigation"), enlacesFeed);
 
 const pagina = window.location.pathname;
 const contenedorPublicaciones = document.querySelector("#posts-container");

@@ -1,4 +1,3 @@
-
 function buscarUsuario(usuarioId, usuarios) {
     return usuarios.find(usuario => usuario.id === usuarioId);
 }
@@ -110,7 +109,10 @@ function crearTarjetaPublicacion(publicacion, usuario) {
 }
 
 export function mostrarMensaje(texto, contenedor, rol = "status") {
-    if (!contenedor) return;
+    if (!contenedor) {
+        return;
+    }
+
     const mensaje = document.createElement("p");
     mensaje.setAttribute("role", rol);
     mensaje.textContent = texto;
@@ -125,21 +127,21 @@ export function mostrarPublicaciones(publicaciones, usuarios) {
     }
 
     const titulo = contenedor.querySelector("#posts-title");
-    contenedor.replaceChildren(...(titulo ? [titulo] : []));
+    contenedor.replaceChildren(titulo);
+
     let publicacionesMostradas = 0;
 
     publicaciones.forEach(publicacion => {
         const usuario = buscarUsuario(publicacion.usuarioId, usuarios);
 
         if (usuario) {
-            const tarjeta = crearTarjetaPublicacion(publicacion, usuario);
-            contenedor.appendChild(tarjeta);
+            contenedor.appendChild(crearTarjetaPublicacion(publicacion, usuario));
             publicacionesMostradas++;
         }
     });
 
     if (publicacionesMostradas === 0) {
-        mostrarMensaje("No hay publicaciones para mostrar.", contenedor);
+        mostrarMensaje("No hay resultados", contenedor);
     }
 }
 
@@ -163,13 +165,9 @@ export function mostrarDetallePublicacion(publicacion, usuario) {
     img.src = imagenPublicacion || "img/postVacio.avif";
     img.alt = imagenPublicacion ? obtenerTitulo(publicacion) : "";
 
-        imagen.replaceChildren(img);
-        imagen.hidden = false;
-    } else {
-        imagen.hidden = true;
-    }
+    imagen.replaceChildren(img);
+    imagen.hidden = false;
 }
-
 
 export function buscarPublicaciones(texto, categoria, orden = "fecha-desc") {
     const parametros = new URLSearchParams();
@@ -188,4 +186,21 @@ export function buscarPublicaciones(texto, categoria, orden = "fecha-desc") {
     parametros.set("_order", direccion);
 
     return parametros;
+}
+
+export function pintarEnlaces(contenedor, enlaces) {
+    if (!contenedor) {
+        return null;
+    }
+
+    contenedor.replaceChildren();
+
+    enlaces.forEach(enlace => {
+        const link = document.createElement("a");
+        link.textContent = enlace.texto;
+        link.href = enlace.ruta;
+        contenedor.appendChild(link);
+    });
+
+    return contenedor;
 }

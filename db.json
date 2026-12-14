@@ -89,6 +89,46 @@
       "descripcion": "Construyendo aplicaciones, APIs y soluciones eficientes.",
       "avatar": "JP",
       "email": "javiper@ejemplo.com"
+    },
+    {
+      "username": "sara",
+      "email": "sara.romerop256@gmail.com",
+      "phonePrefix": "+34",
+      "phone": "654668746",
+      "birthdate": "2006-10-06",
+      "id": 11
+    },
+    {
+      "username": "hola2",
+      "email": "sara@correo..com.",
+      "phonePrefix": "+34",
+      "phone": "654668746",
+      "birthdate": "2000-11-11",
+      "id": 12
+    },
+    {
+      "username": "hola222",
+      "email": "sara.dos@correo.com.",
+      "phonePrefix": "+34",
+      "phone": "654668746",
+      "birthdate": "2000-11-11",
+      "id": 13
+    },
+    {
+      "username": "rggfrw3qersgwr",
+      "email": "sara.dos@correo.com",
+      "phonePrefix": "+33",
+      "phone": "999999999",
+      "birthdate": "2000-11-11",
+      "id": 14
+    },
+    {
+      "username": "efddssdfas",
+      "email": "sara.dos@correo.comm",
+      "phonePrefix": "+33",
+      "phone": "",
+      "birthdate": "2000-11-11",
+      "id": 15
     }
   ],
   "publicaciones": [
