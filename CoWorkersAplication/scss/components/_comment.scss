@@ -47,6 +47,20 @@
   line-height: 1.43;
 }
 
+.comment-actions {
+  margin-inline-start: auto;
+}
+
+.comment-actions button {
+  padding: var(--espaciado-8) var(--espaciado-12);
+  border: 1px solid var(--edge);
+  border-radius: var(--radio-24);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--tamano-de-fuente-12);
+}
+
 .add-comment form {
   display: flex;
   flex-direction: column;

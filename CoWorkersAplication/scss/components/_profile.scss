@@ -64,6 +64,25 @@
   font-size: var(--tamano-de-fuente-14);
 }
 
+.profile-page > section[aria-labelledby="account-title"] {
+  display: grid;
+  gap: var(--espaciado-8);
+  justify-items: start;
+  margin-block-start: var(--espaciado-16);
+  padding: var(--espaciado-20);
+  background-color: var(--surface);
+}
+
+.profile-page > section[aria-labelledby="account-title"] h2 {
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-16);
+}
+
+.profile-page > section[aria-labelledby="account-title"] p {
+  color: var(--text);
+  font-size: var(--tamano-de-fuente-14);
+}
+
 .publications-section,
 .projects-section {
   margin-block-start: var(--espaciado-16);

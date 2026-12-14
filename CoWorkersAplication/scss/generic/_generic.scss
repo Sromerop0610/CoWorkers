@@ -8,6 +8,11 @@ body {
   margin: 0;
 }
 
+/* La SPA muestra y oculta vistas con el atributo hidden. */
+[hidden] {
+  display: none !important;
+}
+
 img,
 picture,
 video,

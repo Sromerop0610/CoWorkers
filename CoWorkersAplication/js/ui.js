@@ -1,8 +1,10 @@
+import { estaGustada } from "./estado.js";
+
 function buscarUsuario(usuarioId, usuarios) {
     return usuarios.find(usuario => usuario.id === usuarioId);
 }
 
-function formatearFecha(fecha) {
+export function formatearFecha(fecha) {
     const fechaNormalizada = fecha || new Date().toISOString();
     return new Date(
         fechaNormalizada.includes("T")
@@ -58,7 +60,8 @@ function crearTarjetaPublicacion(publicacion, usuario) {
     imagenAvatar.alt = "";
     avatar.appendChild(imagenAvatar);
 
-    const nombre = document.createElement("span");
+    const nombre = document.createElement("a");
+    nombre.href = `#/usuario/${encodeURIComponent(usuario.id)}`;
     nombre.textContent = obtenerNombre(usuario);
 
     const profesion = document.createElement("p");
@@ -95,10 +98,15 @@ function crearTarjetaPublicacion(publicacion, usuario) {
 
     const likes = document.createElement("button");
     likes.type = "button";
-    likes.textContent = "♡ " + (publicacion.likes || 0) + " Likes";
+    likes.dataset.likeId = publicacion.id;
+    likes.dataset.likes = publicacion.likes || 0;
+    likes.setAttribute("aria-pressed", estaGustada(publicacion.id) ? "true" : "false");
+    likes.setAttribute("aria-label", `Me gusta: ${publicacion.likes || 0} me gusta`);
+    likes.textContent =
+        `${estaGustada(publicacion.id) ? "♥" : "♡"} ${publicacion.likes || 0} Likes`;
 
     const enlace = document.createElement("a");
-    enlace.href = "post.html?id=" + encodeURIComponent(publicacion.id);
+    enlace.href = "#/publicacion/" + encodeURIComponent(publicacion.id);
     enlace.textContent = "Ver publicación";
 
     footer.append(likes, enlace);
@@ -155,10 +163,18 @@ export function mostrarDetallePublicacion(publicacion, usuario) {
 
     titulo.textContent = obtenerTitulo(publicacion);
     nombre.textContent = obtenerNombre(usuario) + " · " + obtenerProfesion(usuario);
+    if (nombre.tagName === "A") {
+        nombre.href = `#/usuario/${encodeURIComponent(usuario.id)}`;
+    }
     contenido.textContent = obtenerContenido(publicacion);
     fecha.textContent = formatearFecha(obtenerFecha(publicacion));
     fecha.dateTime = obtenerFecha(publicacion) || "";
-    likes.textContent = "♡ " + (publicacion.likes || 0) + " Likes";
+    likes.dataset.likeId = publicacion.id;
+    likes.dataset.likes = publicacion.likes || 0;
+    likes.setAttribute("aria-pressed", estaGustada(publicacion.id) ? "true" : "false");
+    likes.setAttribute("aria-label", `Me gusta: ${publicacion.likes || 0} me gusta`);
+    likes.textContent =
+        `${estaGustada(publicacion.id) ? "♥" : "♡"} ${publicacion.likes || 0} Likes`;
 
     const imagenPublicacion = obtenerImagen(publicacion);
     const img = document.createElement("img");

@@ -252,6 +252,44 @@ section[aria-label="Conversaciones y chat abierto"] > aside > ul > li > button [
   color: var(--on-surface);
 }
 
+/* La alineación depende de quién escribe, no de la posición en la lista. */
+#open-conversation > ol > li.mensaje-recibido {
+  justify-content: flex-start;
+}
+
+#open-conversation > ol > li.mensaje-propio {
+  justify-content: flex-end;
+}
+
+#user-picker {
+  padding: var(--espaciado-12);
+  border-bottom: 1px solid var(--edge);
+}
+
+#user-picker h3 {
+  margin-block-end: var(--espaciado-8);
+  color: var(--title);
+  font-size: var(--tamano-de-fuente-16);
+}
+
+#user-picker ul {
+  display: grid;
+  gap: var(--espaciado-4);
+  padding: 0;
+  list-style: none;
+}
+
+#user-picker a {
+  display: block;
+  padding-block: var(--espaciado-4);
+  color: var(--text);
+  text-decoration: none;
+}
+
+#user-picker a:hover {
+  text-decoration: underline;
+}
+
 #open-conversation > ol > li > article p {
   font-size: var(--tamano-de-fuente-14);
   line-height: 1.45;

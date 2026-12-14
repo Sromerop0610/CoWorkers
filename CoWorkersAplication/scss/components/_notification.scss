@@ -54,6 +54,15 @@ body > main > aside:last-child > section[aria-labelledby="notifications-title"] 
   gap: var(--espaciado-4);
 }
 
+.notification-content a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notification-content a:hover {
+  text-decoration: underline;
+}
+
 .notification-content h3,
 body > main > aside:last-child > section[aria-labelledby="notifications-title"] > ul > li > article h3 {
   color: var(--title);

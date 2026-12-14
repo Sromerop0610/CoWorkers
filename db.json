@@ -293,5 +293,96 @@
       "categoria": "UI/UX"
     }
   ],
-  "mensajes": []
+  "mensajes": [
+    {
+      "id": 1,
+      "remitenteId": 2,
+      "destinatarioId": 1,
+      "contenido": "¡Hola! He estado revisando el proyecto. ¿Revisamos la propuesta mañana?",
+      "fecha": "2026-12-13T10:30:00.000Z",
+      "leido": true
+    },
+    {
+      "id": 2,
+      "remitenteId": 1,
+      "destinatarioId": 2,
+      "contenido": "¡Hola! Claro, me parece bien. ¿Te viene bien a las 10:00?",
+      "fecha": "2026-12-13T10:32:00.000Z",
+      "leido": true
+    },
+    {
+      "id": 3,
+      "remitenteId": 2,
+      "destinatarioId": 1,
+      "contenido": "Sí, a las 10:00 me va genial. Te comparto el documento para que puedas echarle un vistazo.",
+      "fecha": "2026-12-13T10:35:00.000Z",
+      "leido": true
+    },
+    {
+      "id": 4,
+      "remitenteId": 1,
+      "destinatarioId": 2,
+      "contenido": "Gracias, lo reviso esta tarde y mañana comentamos las ideas. ¡Tiene muy buena pinta!",
+      "fecha": "2026-12-13T10:40:00.000Z",
+      "leido": true
+    },
+    {
+      "id": 5,
+      "remitenteId": 2,
+      "destinatarioId": 1,
+      "contenido": "Perfecto, ¡nos vemos mañana!",
+      "fecha": "2026-12-13T10:42:00.000Z",
+      "leido": false
+    },
+    {
+      "id": 6,
+      "remitenteId": 3,
+      "destinatarioId": 1,
+      "contenido": "Gracias por compartir tus ideas.",
+      "fecha": "2026-12-12T09:00:00.000Z",
+      "leido": false
+    }
+  ],
+  "proyectos": [
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "nombre": "Plataforma colaborativa",
+      "descripcion": "Un espacio para conectar profesionales y compartir ideas. Buscamos personas de diseño y desarrollo para definir una primera propuesta, organizar las tareas y construir un prototipo.",
+      "categoria": "tecnologia",
+      "modalidad": "remoto",
+      "habilidades": "Diseño UX/UI, desarrollo frontend, gestión de proyectos",
+      "estado": "Buscando colaboradores",
+      "imagen": null,
+      "fecha": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "usuarioId": 2,
+      "nombre": "Web de comunidad",
+      "descripcion": "Diseño de una web para una comunidad de profesionales. Se trabajará sobre la estructura actual para mejorar la navegación entre proyectos y personas.",
+      "categoria": "diseno",
+      "modalidad": "hibrido",
+      "habilidades": "Diseño de interfaces, investigación con usuarios, maquetación",
+      "estado": "Buscando colaboradores",
+      "imagen": null,
+      "fecha": "2026-12-05T10:00:00.000Z"
+    }
+  ],
+  "comentarios": [
+    {
+      "id": 1,
+      "publicacionId": 1,
+      "usuarioId": 4,
+      "contenido": "Soy desarrollador frontend. ¿Tenéis una fecha prevista para empezar? Me gustaría colaborar en el prototipo.",
+      "fecha": "2026-11-20T08:03:00.000Z"
+    },
+    {
+      "id": 2,
+      "publicacionId": 1,
+      "usuarioId": 3,
+      "contenido": "¡Me interesa! Soy ilustradora y puedo ayudar con la investigación y las primeras pantallas.",
+      "fecha": "2026-11-20T07:38:00.000Z"
+    }
+  ]
 }

@@ -5,57 +5,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>CO-WORKERS</title>
     <meta name="description" content="Comparte ideas, descubre proyectos y conecta con personas creativas en CO-WORKERS.">
+    <title>CO-WORKERS</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
 
-<!-- CABECERA -->
+<!-- CABECERA ÚNICA DE LA SPA -->
 <header class="header">
-    <a href="index.html" class="logo">CO-WORKERS</a>
+    <a href="#/" class="logo">CO-WORKERS</a>
 
-    <form class="search" role="search">
+    <form class="search" id="search-form" role="search">
         <label class="visually-hidden" for="feed-search">Buscar publicaciones</label>
         <input type="search" id="feed-search" name="q" placeholder="Buscar">
     </form>
 
-    <button class="header-button" aria-label="Opciones de usuario"></button>
+    <button class="header-button" type="button" aria-label="Opciones de usuario">Iniciar sesión</button>
 </header>
 
+<!-- CONTENIDO PRINCIPAL: las vistas viven en este único documento.
+     El enrutador (js/enrutador.js) muestra una y oculta el resto sin recargar. -->
+<main class="main-container" id="app-main">
 
-<!-- CONTENIDO PRINCIPAL -->
-<main class="main-container">
-
-    <!-- BARRA IZQUIERDA -->
-    <aside class="sidebar-left">
+    <!-- BARRA IZQUIERDA (única, compartida por las vistas de la app) -->
+    <aside class="sidebar-left" data-layout="app">
 
         <section class="profile" aria-labelledby="sidebar-profile-title">
             <h2 id="sidebar-profile-title">Perfil</h2>
             <span class="profile-image"><img src="img/usuarioGenerico.png" alt=""></span>
-            <p>Usuario</p>
+            <a href="#/perfil" id="sidebar-username">Usuario</a>
         </section>
 
         <nav class="main-navigation" aria-label="Navegación principal">
-            <a href="profile.html">Perfil</a>
-            <a href="newProyect.html">Crear Proyecto</a>
-            <a href="newPost.html">Crear Publicación</a>
-            <a href="settings.html">Configuración</a>
+            <a href="#/perfil" data-ruta="/perfil">Perfil</a>
+            <a href="#/proyectos/nuevo" data-ruta="/proyectos/nuevo">Crear Proyecto</a>
+            <a href="#/publicaciones/nueva" data-ruta="/publicaciones/nueva">Crear Publicación</a>
+            <a href="#/ajustes" data-ruta="/ajustes">Configuración</a>
         </nav>
 
     </aside>
 
-
-    <!-- LISTADO CENTRAL DE PUBLICACIONES -->
-    <section class="feed" aria-labelledby="feed-title">
+    <!-- VISTAS -->
+        <section class="feed" aria-labelledby="feed-title" data-vista="feed" hidden>
 
         <h1 id="feed-title">Para ti</h1>
 
         <nav class="feed-navigation" aria-label="Secciones del feed">
-            <a href="index.html" aria-current="page">Para ti</a>
-            <a href="#">Siguiendo</a>
-            <a href="proyects.html">Proyectos</a>
+            <a href="#/" data-ruta="/" aria-current="page">Para ti</a>
+            <a href="#/proyectos" data-ruta="/proyectos">Proyectos</a>
         </nav>
 
         <!-- PUBLICACIONES -->
@@ -71,47 +69,944 @@
 
     </section>
 
+        <section aria-labelledby="platform-name" data-vista="login" hidden>
+        <h1 id="platform-name">CO-WORKERS</h1>
+        <p>Conecta. Colabora. Construye el futuro.</p>
+        <p>Resumen de la plataforma</p>
+    </section>
 
-    <!-- BARRA DERECHA -->
-    <aside class="sidebar-right">
+    <figure aria-label="Imagen de presentación de CO-WORKERS" data-vista="login" hidden></figure>
+
+    <section aria-labelledby="login-title" data-vista="login" hidden>
+        <h2 id="login-title">BIENVENIDO</h2>
+        <p>Inicia sesión para acceder a tu cuenta de CO-WORKERS</p>
+        <p>¿Aún no tienes cuenta? <a href="#/registro">Crea una cuenta</a></p>
+
+        <form id="login-form" novalidate>
+            <fieldset>
+                <legend>Datos de acceso</legend>
+
+                <label for="login-username">Nombre de usuario</label>
+                <input
+                    type="text"
+                    id="login-username"
+                    name="username"
+                    autocomplete="username"
+                    required
+                    minlength="3"
+                    maxlength="20"
+                    aria-describedby="login-username-error"
+                >
+                <p id="login-username-error" role="alert"></p>
+
+                <label for="login-email">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="login-email-error"
+                >
+                <p id="login-email-error" role="alert"></p>
+            </fieldset>
+
+            <p id="login-error" role="status" aria-live="polite"></p>
+            <button type="submit">Iniciar Sesión →</button>
+        </form>
+    </section>
+
+      <section class="register-container" aria-labelledby="register-title" data-vista="registro" hidden>
+
+    <header class="register-header">
+      <h1 id="register-title">Únete a CO-WORKERS</h1>
+      <p id="register-description">Crea tu cuenta y empieza a conectar con otros profesionales.</p>
+    </header>
+
+    <form id="register-form" novalidate>
+
+      <fieldset>
+        <legend id="register-legend">Datos de registro</legend>
+
+        <p>
+          <label for="username">Nombre de usuario</label>
+          <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="Ej. sararomero"
+                  required
+                  minlength="3"
+                  maxlength="20"
+                  autocomplete="username"
+                  aria-describedby="username-error"
+          >
+          <span class="error-message" id="username-error"></span>
+        </p>
+
+        <p>
+          <label for="email">Correo electrónico</label>
+          <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="ejemplo@correo.com"
+                  required
+                  maxlength="100"
+                  autocomplete="email"
+                  aria-describedby="email-error"
+          >
+          <span class="error-message" id="email-error"></span>
+        </p>
+
+        <fieldset>
+          <legend>Teléfono (opcional)</legend>
+
+          <p>
+            <label for="phone-prefix">Prefijo telefónico</label>
+            <select id="phone-prefix" name="phone-prefix">
+              <option value="+34">España (+34)</option>
+              <option value="+33">Francia (+33)</option>
+              <option value="+49">Alemania (+49)</option>
+              <option value="+39">Italia (+39)</option>
+              <option value="+44">Reino Unido (+44)</option>
+              <option value="+351">Portugal (+351)</option>
+              <option value="+1">Estados Unidos (+1)</option>
+            </select>
+
+            <label for="phone">Número de teléfono</label>
+            <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Ej. 612345678"
+                    inputmode="numeric"
+                    pattern="[0-9]{9}"
+                    minlength="9"
+                    maxlength="9"
+                    autocomplete="tel"
+                    aria-describedby="phone-error"
+            >
+            <span class="error-message" id="phone-error"></span>
+          </p>
+        </fieldset>
+
+        <p>
+          <label for="birthdate">Fecha de nacimiento</label>
+          <input
+                  type="date"
+                  id="birthdate"
+                  name="birthdate"
+                  required
+                  autocomplete="bday"
+                  aria-describedby="birthdate-error"
+          >
+          <span class="error-message" id="birthdate-error"></span>
+        </p>
+
+        <p>
+          <label for="profession">Profesión (opcional)</label>
+          <input
+                  type="text"
+                  id="profession"
+                  name="profession"
+                  placeholder="Ej. Diseñadora UX/UI"
+                  maxlength="60"
+                  autocomplete="organization-title"
+          >
+        </p>
+
+        <p>
+          <label for="description">Descripción (opcional)</label>
+          <textarea
+                  id="description"
+                  name="description"
+                  rows="3"
+                  maxlength="280"
+                  placeholder="Cuéntanos algo sobre ti…"
+          ></textarea>
+        </p>
+
+        <p>
+          <label for="skills">Habilidades (opcional)</label>
+          <input
+                  type="text"
+                  id="skills"
+                  name="skills"
+                  placeholder="Ej.: Figma, CSS, prototipado"
+                  maxlength="200"
+          >
+        </p>
+
+        <p id="terms-field">
+          <input
+                  type="checkbox"
+                  id="terms"
+                  name="terms"
+                  required
+                  aria-describedby="terms-error"
+          >
+          <label for="terms">
+            Acepto las condiciones de uso y la política de privacidad.
+          </label>
+          <span class="error-message" id="terms-error"></span>
+        </p>
+
+      </fieldset>
+
+      <button type="submit" class="button-primary" id="register-submit">
+        Crear cuenta
+      </button>
+
+    </form>
+
+    <footer class="register-footer" id="register-footer">
+      <p>
+        ¿Ya tienes una cuenta?
+        <a href="#/login">Inicia sesión</a>
+      </p>
+    </footer>
+
+  </section>
+
+
+        <section class="feed profile-page" aria-labelledby="profile-title" data-vista="perfil" hidden>
+
+        <header class="section-heading">
+            <h1 id="profile-title">Mi perfil</h1>
+            <a href="#/">← Volver al inicio</a>
+        </header>
+
+        <section class="profile-information" aria-labelledby="profile-username">
+            <span class="profile-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+
+            <section class="profile-details" aria-labelledby="profile-username">
+                <h2 id="profile-username">Usuario</h2>
+                <p id="profile-profession">Miembro de la comunidad</p>
+            </section>
+
+            <a href="#/perfil/editar" class="button button-outline">Editar perfil</a>
+
+            <dl class="profile-data">
+                <dt>Correo electrónico</dt>
+                <dd id="profile-email-detail">usuario@email.com</dd>
+                <dt>Teléfono</dt>
+                <dd id="profile-phone-detail">No indicado</dd>
+                <dt>Comunidad</dt>
+                <dd id="profile-community">…</dd>
+            </dl>
+        </section>
+
+        <section aria-labelledby="about-title">
+            <h2 id="about-title">Acerca de mí</h2>
+            <p id="profile-description">Descripción/resumen introductorio del usuario</p>
+            <h3>Habilidades</h3>
+            <ul id="profile-skills">
+            </ul>
+        </section>
+
+        <section class="publications-section" aria-labelledby="publications-title">
+            <header class="section-subheading">
+                <h2 id="publications-title">Mis publicaciones</h2>
+                <a href="#/" id="profile-publications-link">Ver todas</a>
+            </header>
+
+            <section id="user-publications" aria-label="Publicaciones del usuario">
+                <p role="status">Cargando tus publicaciones…</p>
+            </section>
+        </section>
+
+        <section class="projects-section" aria-labelledby="profile-projects-title">
+            <header class="section-subheading">
+                <h2 id="profile-projects-title">Mis proyectos</h2>
+                <a href="#/proyectos" id="profile-projects-link">Ver todos</a>
+            </header>
+
+            <ul class="project-list" id="user-projects">
+                <li>Cargando tus proyectos…</li>
+            </ul>
+        </section>
+
+        <section class="account-section" aria-labelledby="account-title">
+            <h2 id="account-title">Cuenta</h2>
+            <p>
+                Eliminar cuenta borra tu perfil, publicaciones, proyectos,
+                comentarios y mensajes. Esta acción no se puede deshacer.
+            </p>
+            <button type="button" id="delete-account-button">Eliminar cuenta</button>
+            <p id="account-status" role="status" aria-live="polite"></p>
+        </section>
+
+    </section>
+
+        <section class="feed post-detail" aria-labelledby="post-feed-title" data-vista="detalle" hidden>
+
+        <header class="feed-header">
+            <h1 id="post-feed-title">Publicación</h1>
+            <a href="#/">← Volver al inicio</a>
+        </header>
+
+
+        <!-- DETALLE DE LA PUBLICACIÓN -->
+        <article class="post" id="post-detail" aria-labelledby="post-title">
+
+            <header class="post-user">
+                <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+
+                <section class="post-user-info">
+                    <a class="post-username" href="#/">Usuario</a>
+                </section>
+
+                <time class="post-time" datetime="2026-11-19T06:23">Hace 2 h</time>
+            </header>
+
+            <h2 id="post-title">Título Post</h2>
+
+            <section class="post-content" aria-label="Contenido de la publicación">
+
+                <figure class="post-image">
+                    <img src="img/postVacio.avif" alt="">
+                </figure>
+
+                <section class="post-description" aria-label="Descripción de la publicación">
+                    <h3>Descripción</h3>
+                    <p>
+                        Cargando publicación…
+                    </p>
+                </section>
+
+            </section>
+
+            <footer class="post-actions">
+                <button type="button" id="post-like-button" aria-pressed="false">♡ Like</button>
+            </footer>
+
+        </article>
+
+
+        <!-- COMENTARIOS -->
+        <section class="comments" aria-labelledby="comments-title">
+
+            <h2 id="comments-title">Comentarios</h2>
+
+            <p id="comments-status" role="status" aria-live="polite">Cargando comentarios…</p>
+
+            <div id="comments-list">
+            </div>
+
+        </section>
+
+
+        <!-- FORMULARIO PARA AÑADIR COMENTARIO -->
+        <section class="add-comment" aria-labelledby="add-comment-title">
+
+            <h2 id="add-comment-title">Añade tu comentario</h2>
+
+            <form id="comment-form" novalidate>
+
+                <label for="comment-text">Escribe tu comentario</label>
+
+                <textarea
+                        id="comment-text"
+                        name="comment"
+                        placeholder="Escribe tu comentario..."
+                        maxlength="500"
+                        required
+                ></textarea>
+
+                <footer class="comment-form-footer">
+                    <p>Comentando como Usuario</p>
+                    <button type="submit">Publicar comentario</button>
+                </footer>
+
+                <p id="comment-status" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </section>
+
+        <section class="feed form-page" aria-labelledby="page-title" data-vista="publicacion-formulario" hidden>
+
+        <header class="section-heading">
+            <h1 id="page-title">Crear publicación</h1>
+            <a href="#/">← Volver al inicio</a>
+        </header>
+
+
+        <!-- FORMULARIO DE PUBLICACIÓN -->
+        <section class="publication-form-section" aria-label="Formulario de nueva publicación">
+
+            <form
+                    class="publication-form"
+                    id="publication-form"
+                    novalidate
+                    enctype="multipart/form-data"
+            >
+
+                <!-- INFORMACIÓN DEL USUARIO -->
+                <header class="publisher">
+                    <span class="profile-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+
+                    <section class="publisher-content" aria-labelledby="publisher-name">
+                        <h2 id="publisher-name">Usuario</h2>
+                        <p>Publicando como Usuario</p>
+                    </section>
+                </header>
+
+                <p class="form-help">
+                    Comparte una idea con la comunidad. Los campos con * son obligatorios.
+                </p>
+
+
+                <!-- TÍTULO -->
+                <fieldset class="form-field">
+                    <legend><label id="publication-title-label" for="publication-title">Título *</label></legend>
+
+                    <input
+                            type="text"
+                            id="publication-title"
+                            name="publication-title"
+                            placeholder="Añade un título a tu publicación"
+                            minlength="3"
+                            maxlength="80"
+                            required
+                            aria-describedby="publication-title-error"
+                    >
+
+                    <span
+                            class="error-message"
+                            id="publication-title-error"
+                    ></span>
+
+                </fieldset>
+
+
+                <!-- CATEGORÍA -->
+                <fieldset class="form-field" hidden>
+                    <legend>Categoría interna de la publicación</legend>
+                    <label id="publication-category-label" for="publication-category">Categoría</label>
+                    <select id="publication-category" name="publication-category" required aria-describedby="publication-category-error">
+                        <option value="">Selecciona una categoría</option>
+                        <option value="idea" selected>Compartir una idea</option>
+                        <option value="collaboration">Buscar colaboración</option>
+                        <option value="project">Mostrar un proyecto</option>
+                        <option value="question">Hacer una pregunta</option>
+                        <option value="experience">Compartir una experiencia</option>
+                        <option value="other">Otros</option>
+                    </select>
+                    <span class="error-message" id="publication-category-error"></span>
+                </fieldset>
+
+
+                <!-- DESCRIPCIÓN -->
+                <fieldset class="form-field">
+                    <legend><label id="publication-content-label" for="publication-content">Descripción o contenido *</label></legend>
+
+                    <textarea
+                            id="publication-content"
+                            name="publication-content"
+                            rows="6"
+                            minlength="20"
+                            maxlength="1000"
+                            placeholder="¿Qué te gustaría compartir? Desarrolla tu idea, cuenta tus avances o plantea una pregunta…"
+                            required
+                            aria-describedby="publication-content-error publication-content-counter"
+                    ></textarea>
+
+                    <span
+                            class="error-message"
+                            id="publication-content-error"
+                    ></span>
+
+                    <p
+                            class="character-counter"
+                            id="publication-content-counter"
+                            aria-live="polite"
+                    >
+                        0 / 1000 caracteres (mínimo 20)
+                    </p>
+
+                </fieldset>
+
+
+                <!-- IMAGEN -->
+                <fieldset class="form-field">
+                    <legend id="publication-image-label">Imagen (opcional)</legend>
+                    <p class="file-upload">
+                        <span>Arrastra una imagen aquí o</span>
+                        <label for="publication-image">Seleccionar imagen</label>
+
+                        <input
+                                type="file"
+                                id="publication-image"
+                                name="publication-image"
+                                accept="image/jpeg,image/png"
+                                aria-describedby="publication-image-error"
+                        >
+
+                        <span class="upload-help">JPG o PNG · Máximo 5 MB</span>
+
+                        <span
+                                class="error-message"
+                                id="publication-image-error"
+                        ></span>
+                    </p>
+                </fieldset>
+
+
+                <!-- VISIBILIDAD -->
+                <fieldset class="form-field">
+                    <legend><label id="visibility-label" for="visibility">Visibilidad</label></legend>
+
+                    <select id="visibility" name="visibility">
+                        <option value="public">Pública · Toda la comunidad</option>
+                        <option value="contacts">Contactos</option>
+                        <option value="private">Solo yo</option>
+                    </select>
+
+                    <p class="form-help">
+                        Tu publicación aparecerá en el feed de CO-WORKERS.
+                    </p>
+
+                </fieldset>
+
+
+                <!-- BOTONES -->
+                <footer class="form-actions">
+
+                    <a class="button button-outline" href="#/perfil">
+                        Cancelar
+                    </a>
+
+                    <button type="submit">
+                        Publicar
+                    </button>
+
+                </footer>
+
+                <p id="publication-status" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </section>
+
+        <section class="feed form-page" aria-labelledby="project-page-title" data-vista="proyecto-formulario" hidden>
+        <header class="section-heading">
+            <h1 id="project-page-title">Crear proyecto</h1>
+            <a href="#/">Volver al inicio</a>
+        </header>
+
+        <form class="project-form" id="project-form" novalidate enctype="multipart/form-data">
+            <p class="form-introduction">
+                Presenta tu idea y encuentra personas para colaborar.
+            </p>
+
+            <p class="form-help">Los campos con * son obligatorios.</p>
+
+            <p class="form-field">
+                <label for="project-name">Nombre del proyecto *</label>
+                <input type="text" id="project-name" name="project-name"
+                       placeholder="Escribe el nombre de tu proyecto" required
+                       minlength="3" maxlength="80" aria-describedby="project-name-error">
+                <span class="error-message" id="project-name-error"></span>
+            </p>
+
+            <p class="form-field">
+                <label for="project-description">Descripción *</label>
+                <textarea id="project-description" name="project-description"
+                          placeholder="Describe la idea, los objetivos y qué te gustaría construir en equipo..."
+                          rows="4" required minlength="20" maxlength="2000"
+                          aria-describedby="project-description-error"></textarea>
+                <span class="error-message" id="project-description-error"></span>
+            </p>
+
+            <fieldset class="form-row">
+                <legend>Detalles del proyecto</legend>
+
+                <p class="form-field">
+                    <label for="project-category">Ámbito o categoría *</label>
+                    <select id="project-category" name="project-category" required aria-describedby="project-category-error">
+                        <option value="">Selecciona una categoría</option>
+                        <option value="tecnologia">Tecnología</option>
+                        <option value="diseno">Diseño</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="educacion">Educación</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                    <span class="error-message" id="project-category-error"></span>
+                </p>
+
+                <p class="form-field">
+                    <label for="collaboration-mode">Modalidad de colaboración *</label>
+                    <select id="collaboration-mode" name="collaboration-mode" required aria-describedby="collaboration-mode-error">
+                        <option value="">Selecciona una modalidad</option>
+                        <option value="remoto" selected>En remoto</option>
+                        <option value="presencial">Presencial</option>
+                        <option value="hibrido">Híbrido</option>
+                    </select>
+                    <span class="error-message" id="collaboration-mode-error"></span>
+                </p>
+            </fieldset>
+
+            <p class="form-field">
+                <label for="project-skills">Habilidades o perfiles que buscas *</label>
+                <input type="text" id="project-skills" name="project-skills"
+                        placeholder="Ej.: diseño UX/UI, desarrollo frontend…" required
+                       minlength="3" maxlength="200" aria-describedby="project-skills-error">
+                <span class="error-message" id="project-skills-error"></span>
+            </p>
+
+            <fieldset class="form-field">
+                <legend>Imagen o portada (opcional)</legend>
+
+                <p class="file-upload">
+                    <label for="project-image">Arrastra una imagen aquí o selecciona una imagen para tu proyecto</label>
+                    <input type="file" id="project-image" name="project-image"
+                           accept="image/jpeg,image/png" aria-describedby="project-image-error">
+                    <small>JPG o PNG · Máximo 5 MB</small>
+                    <span class="error-message" id="project-image-error"></span>
+                </p>
+            </fieldset>
+
+            <p class="form-note">
+                El proyecto se mostrará en la sección Proyectos para que otras personas
+                puedan conocerlo y solicitar colaborar.
+            </p>
+
+            <footer class="form-actions">
+                <a class="button button-outline" href="#/perfil">Cancelar</a>
+                <button type="submit" id="project-submit">Crear Proyecto</button>
+            </footer>
+
+            <p id="project-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+        <section aria-labelledby="projects-title" data-vista="proyectos" hidden>
+        <header>
+            <h1 id="projects-title">Proyectos</h1>
+            <p>Descubre ideas y encuentra personas con las que llevarlas a cabo.</p>
+            <a href="#/proyectos/nuevo">Crear proyecto</a>
+        </header>
+
+        <section aria-labelledby="featured-projects-title">
+            <h2 id="featured-projects-title">Oportunidades para colaborar</h2>
+
+            <p class="form-field">
+                <label for="project-search">Buscar proyectos</label>
+                <input type="search" id="project-search" name="q"
+                       placeholder="Buscar por nombre, descripción o habilidades…">
+            </p>
+
+            <p class="form-field">
+                <label for="project-category-filter">Categoría</label>
+                <select id="project-category-filter" name="categoria">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </p>
+
+            <p id="projects-status" role="status" aria-live="polite">Cargando proyectos…</p>
+
+            <ul id="projects-list">
+            </ul>
+        </section>
+    </section>
+
+        <section class="feed post-detail" aria-labelledby="project-detail-title" data-vista="proyecto-detalle" hidden>
+
+        <header class="feed-header">
+            <h1 id="project-detail-title">Proyecto</h1>
+            <a href="#/proyectos">← Volver a proyectos</a>
+        </header>
+
+        <article class="post" id="project-detail" aria-labelledby="project-detail-name">
+
+            <header class="post-user">
+                <span class="user-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+
+                <section class="post-user-info">
+                    <a class="post-username" id="project-author" href="#/">Usuario</a>
+                </section>
+
+                <time class="post-time" id="project-date" datetime="">…</time>
+            </header>
+
+            <h2 id="project-detail-name">Nombre del proyecto</h2>
+
+            <section class="post-content" aria-label="Contenido del proyecto">
+
+                <figure class="post-image" id="project-detail-image">
+                    <img src="img/postVacio.avif" alt="">
+                </figure>
+
+                <section class="post-description" aria-label="Descripción del proyecto">
+                    <h3>Descripción</h3>
+                    <p id="project-detail-description">Cargando proyecto…</p>
+                    <p id="project-detail-meta"></p>
+                    <h3>Habilidades o perfiles que busca</h3>
+                    <p id="project-skills-detail"></p>
+                </section>
+
+            </section>
+
+            <footer class="post-actions">
+                <a class="button-like" id="project-contact-button" href="#/mensajes">Escribir al autor</a>
+                <a class="button-outline" id="project-edit-button" href="#/proyectos" hidden>Editar proyecto</a>
+                <button type="button" id="project-delete-button" hidden>Eliminar proyecto</button>
+            </footer>
+
+            <p id="project-detail-status" role="status" aria-live="polite"></p>
+
+        </article>
+
+    </section>
+
+        <section class="feed profile-page" aria-labelledby="up-title" data-vista="usuario" hidden>
+
+        <header class="section-heading">
+            <h1 id="up-title">Perfil</h1>
+            <a href="#/">← Volver al inicio</a>
+        </header>
+
+        <p id="up-status" role="status" aria-live="polite">Cargando perfil…</p>
+
+        <section id="up-private" aria-labelledby="up-private-name" hidden>
+            <h2 id="up-private-name">Usuario</h2>
+            <p>Este perfil es privado. Su dueño ha desactivado la visibilidad pública en Ajustes.</p>
+        </section>
+
+        <div id="up-content" hidden>
+
+        <section class="profile-information" aria-labelledby="up-username">
+            <span class="profile-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
+
+            <section class="profile-details" aria-labelledby="up-username">
+                <h2 id="up-username">Usuario</h2>
+                <p id="up-profession">Miembro de la comunidad</p>
+            </section>
+
+            <a href="#/mensajes" id="up-contact-link" class="button button-outline">Escribir mensaje</a>
+
+            <dl class="profile-data">
+                <dt>Publicaciones</dt>
+                <dd id="up-publications-count">…</dd>
+                <dt>Proyectos</dt>
+                <dd id="up-projects-count">…</dd>
+            </dl>
+        </section>
+
+        <section aria-labelledby="up-about-title">
+            <h2 id="up-about-title">Acerca de esta persona</h2>
+            <p id="up-description">Descripción del usuario</p>
+            <h3>Habilidades</h3>
+            <ul id="up-skills">
+            </ul>
+        </section>
+
+        <section class="publications-section" aria-labelledby="up-publications-title">
+            <header class="section-subheading">
+                <h2 id="up-publications-title">Sus publicaciones</h2>
+                <a href="#/" id="up-publications-link">Ver en el feed</a>
+            </header>
+
+            <section id="up-publications" aria-label="Publicaciones del usuario">
+                <p role="status">Cargando publicaciones…</p>
+            </section>
+        </section>
+
+        <section class="projects-section" aria-labelledby="up-profile-projects-title">
+            <header class="section-subheading">
+                <h2 id="up-profile-projects-title">Sus proyectos</h2>
+                <a href="#/proyectos">Ver todos los proyectos</a>
+            </header>
+
+            <ul class="project-list" id="up-projects">
+                <li>Cargando proyectos…</li>
+            </ul>
+        </section>
+
+        </div>
+
+    </section>
+
+        <section aria-labelledby="messages-title" data-vista="mensajes" hidden>
+        <header>
+            <h1 id="messages-title">Chats</h1>
+            <a href="#/">Volver al inicio</a>
+        </header>
+
+        <section aria-label="Conversaciones y chat abierto">
+            <aside aria-labelledby="conversations-title">
+                <h2 id="conversations-title">Conversaciones</h2>
+                <button type="button" id="new-conversation-button" aria-label="Nueva conversación" aria-expanded="false" aria-controls="user-picker">Nueva conversación</button>
+                <form role="search" id="conversation-search-form" novalidate>
+                    <label for="conversation-search">Buscar conversación</label>
+                    <input type="search" id="conversation-search" name="q" placeholder="Buscar conversación">
+                </form>
+
+                <nav aria-label="Filtrar conversaciones">
+                    <button type="button" id="filter-all-chats" aria-pressed="true">Todos</button>
+                    <button type="button" id="filter-unread-chats" aria-pressed="false">No leídos (0)</button>
+                </nav>
+
+                <section id="user-picker" aria-label="Personas con las que chatear" hidden>
+                    <h3>Elige una persona</h3>
+                    <ul id="user-picker-list">
+                    </ul>
+                </section>
+
+                <ul id="conversation-list">
+                    <li>Cargando conversaciones…</li>
+                </ul>
+
+                
+            </aside>
+
+            <section id="open-conversation" aria-labelledby="conversation-title">
+                <header>
+                    <h2 id="conversation-title">Elige una conversación</h2>
+                    <p id="conversation-user-info"></p>
+                    <a href="#/perfil" id="conversation-profile-link">Ver perfil</a>
+                </header>
+
+                <section aria-labelledby="related-project-title" id="related-project-section" hidden>
+                    <h3 id="related-project-title">Proyecto relacionado</h3>
+                    <a href="#/proyectos" id="related-project-link">Ver proyecto →</a>
+                </section>
+
+                <p>
+                    <time datetime="" id="conversation-day"></time>
+                </p>
+
+                <ol aria-label="Mensajes de la conversación" id="conversation-messages">
+                </ol>
+
+                <form id="message-form" novalidate>
+                    <label for="message-text">Escribe un mensaje</label>
+                    <textarea id="message-text" name="message" rows="3" placeholder="Escribe un mensaje…" required></textarea>
+                    <button type="submit">Enviar</button>
+                    <p>Enter para enviar · Mayús + Enter para añadir una línea</p>
+                    <p id="message-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </section>
+    </section>
+
+        <section aria-labelledby="settings-title" data-vista="ajustes" hidden>
+        <header>
+            <h1 id="settings-title">Ajustes</h1>
+            <a href="#/">Volver al inicio</a>
+        </header>
+
+        <form id="settings-form" novalidate>
+            <section aria-labelledby="account-settings-title">
+                <h2 id="account-settings-title">Configuración de tu cuenta</h2>
+                <p>Administra tu perfil, notificaciones y preferencias de la plataforma desde un solo lugar.</p>
+            </section>
+
+            <fieldset>
+                <legend>Información general</legend>
+                <p>
+                    <label for="settings-name">Nombre completo</label>
+                    <input type="text" id="settings-name" name="name" autocomplete="name">
+                </p>
+                <p>
+                    <label for="settings-email">Correo electrónico</label>
+                    <input type="email" id="settings-email" name="email" autocomplete="email">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Notificaciones</legend>
+                <p>
+                    <input type="checkbox" id="notify-email" name="notify-email">
+                    <label for="notify-email">
+                        <strong>Notificaciones por correo electrónico</strong>
+                        <span>Recibe correos sobre respuestas, menciones y actualizaciones importantes.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="notify-app" name="notify-app">
+                    <label for="notify-app">
+                        <strong>Notificaciones en la app</strong>
+                        <span>Recibe alertas push cuando alguien interactúa con tus publicaciones o proyectos.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="notify-weekly" name="notify-weekly">
+                    <label for="notify-weekly">
+                        <strong>Resumen semanal</strong>
+                        <span>Recibe un correo con tus publicaciones, comentarios y actividades destacadas.</span>
+                    </label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Privacidad y visibilidad</legend>
+                <p>
+                    <input type="checkbox" id="public-profile" name="public-profile">
+                    <label for="public-profile">
+                        <strong>Perfil público</strong>
+                        <span>Tu perfil es visible para otros usuarios de la plataforma.</span>
+                    </label>
+                </p>
+                <p>
+                    <input type="checkbox" id="discoverable-profile" name="discoverable-profile">
+                    <label for="discoverable-profile">
+                        <strong>Aparecer en descubrimiento</strong>
+                        <span>Tu perfil puede aparecer en la sección de usuarios sugeridos.</span>
+                    </label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Seguridad</legend>
+                <section aria-labelledby="close-sessions-title">
+                    <h2 id="close-sessions-title">Cerrar sesión en todos los dispositivos</h2>
+                    <p>Cierra tu sesión en este dispositivo y vuelve a iniciarla cuando quieras.</p>
+                    <button type="button" id="close-sessions-button">Cerrar</button>
+                </section>
+            </fieldset>
+
+            <fieldset>
+                <legend>Cuenta</legend>
+                <section aria-labelledby="delete-account-title">
+                    <h2 id="delete-account-title">Eliminar cuenta</h2>
+                    <p>Borra tu cuenta y elimina tus datos personales de la plataforma.</p>
+                    <button type="button" id="delete-account-settings-button">Eliminar</button>
+                </section>
+            </fieldset>
+
+            <footer>
+                <p id="settings-status" role="status" aria-live="polite">Guarda los cambios para aplicar tu configuración.</p>
+                <button type="submit">Guardar cambios</button>
+            </footer>
+        </form>
+    </section>
+
+    <section class="feed" aria-labelledby="notfound-title" data-vista="no-encontrada" hidden>
+        <header class="section-heading">
+            <h1 id="notfound-title">Página no encontrada</h1>
+            <a href="#/">← Volver al inicio</a>
+        </header>
+        <p>La dirección que has abierto no corresponde a ninguna vista de CO-WORKERS.</p>
+        <p><a href="#/">Ir al inicio</a></p>
+    </section>
+
+    <!-- BARRA DERECHA (única, compartida por las vistas de la app) -->
+    <aside class="sidebar-right" data-layout="app">
 
         <!-- NOTIFICACIONES -->
         <section class="notifications" aria-labelledby="notifications-title">
 
             <h2 id="notifications-title">Notificaciones</h2>
 
-            <ul class="notification-list">
-
-                <li class="notification">
-                    <span class="notification-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="notification-content">
-                        <h3>Nueva conexión</h3>
-                        <p>X ha aceptado tu solicitud de contacto.</p>
-                        <time datetime="2026-12-13T10:27">Hace 15 min</time>
-                    </article>
-                </li>
-
-                <li class="notification">
-                    <span class="notification-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="notification-content">
-                        <h3>Nuevo comentario</h3>
-                        <p>X ha comentado tu publicación «Diseñar en equipo».</p>
-                        <time datetime="2026-12-13T09:42">Hace 1 h</time>
-                    </article>
-                </li>
-
-                <li class="notification">
-                    <span class="notification-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="notification-content">
-                        <h3>Invitación a un proyecto</h3>
-                        <p>Te han invitado a colaborar en un nuevo proyecto.</p>
-                        <time datetime="2026-12-13T07:42">Hace 3 h</time>
-                    </article>
-                </li>
-
+            <ul class="notification-list" id="notifications-list">
+                <li>Cargando notificaciones…</li>
             </ul>
 
         </section>
@@ -120,40 +1015,10 @@
         <!-- CONVERSACIONES -->
         <section class="chats" aria-labelledby="chats-title">
 
-            <h2 id="chats-title"><a href="messages.html">Chats →</a></h2>
+            <h2 id="chats-title"><a href="#/mensajes">Chats →</a></h2>
 
-            <ul class="chat-list">
-
-                <li class="chat">
-                    <span class="chat-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="chat-content">
-                        <h3>X</h3>
-                        <p>¿Revisamos la propuesta mañana?</p>
-                        <time datetime="2026-12-13T10:32">Hace 10 min</time>
-                    </article>
-                </li>
-
-                <li class="chat">
-                    <span class="chat-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="chat-content">
-                        <h3>Equipo de proyecto</h3>
-                        <p>Ya está disponible el prototipo.</p>
-                        <time datetime="2026-12-13T09:57">Hace 45 min</time>
-                    </article>
-                </li>
-
-                <li class="chat">
-                    <span class="chat-image" aria-hidden="true"><img src="img/usuarioGenerico.png" alt=""></span>
-
-                    <article class="chat-content">
-                        <h3>X</h3>
-                        <p>Gracias por compartir tus ideas.</p>
-                        <time datetime="2026-12-12">Ayer</time>
-                    </article>
-                </li>
-
+            <ul class="chat-list" id="sidebar-chats-list">
+                <li>Cargando chats…</li>
             </ul>
 
         </section>
@@ -161,7 +1026,11 @@
     </aside>
 
 </main>
-<script type="module" src="js/sesion.js"></script>
-<script type="module" src="js/main.js"></script>
+
+<noscript>
+    <p>CO-WORKERS necesita JavaScript para mostrar sus vistas. Actívalo para continuar.</p>
+</noscript>
+
+<script type="module" src="js/enrutador.js"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@ La lógica se ha organizado en tres módulos principales:
 | Archivo | Responsabilidad |
 |---|---|
 | `almacen.js` | Gestiona las operaciones CRUD de usuarios y publicaciones en `localStorage`. |
-| `validacion.js` | Contiene las validaciones y la lógica de los formularios. |
+| `formulario-login.js`, `formulario-registro.js`, `formulario-publicacion.js` | Cada uno contiene la validación y la lógica de un formulario: login, registro/edición de perfil y crear/editar publicación. Antes todo esto vivía en un único `validacion.js` de casi mil líneas; se separó para cumplir la modularidad. |
 | `sesion.js` | Gestiona la sesión activa, la carga del perfil y las publicaciones del usuario. |
 
 ### Almacenamiento de datos
@@ -194,19 +194,19 @@ El siguiente backlog recoge el estado de las funcionalidades planteadas inicialm
 
 - [x] F05 — Feed completo de publicaciones de la comunidad.
 - [x] F06 — Visualización completa de publicaciones y sus detalles.
-- [ ] F08 — Descubrimiento de proyectos.
-- [ ] F09 — Interacción con publicaciones.
-- [ ] F10 — Mensajería.
-- [ ] F11 — Notificaciones.
-- [ ] F12 — Configuración.
+- [x] F08 — Descubrimiento de proyectos.
+- [x] F09 — Interacción con publicaciones.
+- [x] F10 — Mensajería.
+- [x] F11 — Notificaciones.
+- [x] F12 — Configuración.
 - [x] Sustituir `localStorage` por persistencia remota de usuarios y publicaciones con json-server.
-- [ ] Recuperar automáticamente los valores guardados cuando el usuario vuelva a acceder al formulario.
+- [x] Recuperar automáticamente los valores guardados cuando el usuario vuelva a acceder al formulario: en la edición se rellenan desde la API, el registro recupera el correo y el prefijo guardados, y al cambiar de vista dentro de la SPA los formularios conservan lo ya escrito.
 
 ---
 
 # 4. Mapa de validación
 
-Las validaciones se realizan mediante JavaScript en `validacion.js`.
+Las validaciones se realizan mediante JavaScript en el módulo de cada formulario: `formulario-login.js` (inicio de sesión), `formulario-registro.js` (registro y edición de perfil) y `formulario-publicacion.js` (crear y editar publicación). El resto de formularios vive junto a su funcionalidad: proyectos en `proyectos.js`, ajustes en `ajustes.js`, comentarios en `comentarios.js` y mensajes en `mensajes.js`.
 
 ## 4.1. Formulario de registro
 
@@ -267,11 +267,9 @@ CO-WORKERS cuenta con una planificación inicial, un diseño de pantallas y un p
 
 Durante el Hito 2 se han implementado y probado el registro, el inicio de sesión, la gestión de sesiones, el perfil de usuario y las operaciones CRUD de usuarios y publicaciones.
 
-Los formularios están conectados con JavaScript y cuentan con validaciones para controlar los datos introducidos. El almacenamiento de usuarios y publicaciones se realiza mediante `localStorage`, mientras que la sesión activa se mantiene mediante `sessionStorage`.
+Los formularios están conectados con JavaScript y cuentan con validaciones para controlar los datos introducidos. Los datos de usuarios, publicaciones, proyectos, comentarios y mensajes se guardan en la API local de json-server (`db.json`); la sesión activa se mantiene en memoria y en `sessionStorage`, y en `localStorage` solo se conserva lo necesario para recordar el correo y el prefijo telefónico en el registro.
 
-Queda pendiente implementar la función de recordar los datos escritos previamente en los campos de los formularios mediante `localStorage`, para que cuando el usuario vuelva a acceder a ellos pueda recuperar la información introducida anteriormente.
-
-Las funcionalidades restantes del backlog inicial, como la mensajería, las notificaciones y las interacciones, quedan fuera de las funcionalidades implementadas hasta el momento.
+El backlog inicial F01–F12 está completo: mensajería, notificaciones e interacciones están implementadas, como se detalla en el Hito 4. Cuando el usuario vuelve a un formulario, la edición se rellena con los datos guardados en la API y, dentro de la misma visita a la SPA, lo ya escrito se conserva al cambiar de vista.
 
 # Puesta en marcha de la aplicación y la API
 
@@ -281,7 +279,7 @@ La aplicación utiliza una API REST local basada en json-server. Desde la carpet
 2. En una terminal, ejecuta `npm run api`. La API estará disponible en `http://localhost:3000`.
 3. En otra terminal, sirve la carpeta `CoWorkersAplication` con Live Server y abre `index.html`. La web necesita servirse por HTTP; no la abras directamente con `file://`.
 
-La API guarda sus datos en `db.json` y ofrece las colecciones `/usuarios`, `/publicaciones` y `/mensajes`. Las operaciones de lectura y escritura de la aplicación pasan por `CoWorkersAplication/js/almacen.js`. json-server genera los identificadores al crear registros.
+La API guarda sus datos en `db.json` y ofrece las colecciones `/usuarios`, `/publicaciones`, `/mensajes`, `/proyectos` y `/comentarios`. Las operaciones de lectura y escritura de la aplicación pasan por `CoWorkersAplication/js/almacen.js`. json-server genera los identificadores al crear registros.
 
 # 7. Hito 3
 
@@ -294,7 +292,7 @@ En este hito, CO-WORKERS pasa a leer y guardar usuarios y publicaciones en la AP
 - [x] Mostrar estados de carga, lista vacía y errores de lectura/escritura.
 - [x] Cargar la ayuda de la aplicación desde `ayuda.txt` con `response.text()`.
 - [x] Simular el inicio y cierre de sesión usando usuario, correo y `sessionStorage`.
-- [ ] Mensajería, notificaciones e interacciones completas.
+- [x] Mensajería, notificaciones e interacciones completas (completadas en el Hito 4).
 
 ### Ventajas e inconvenientes de la carga asíncrona
 
@@ -331,3 +329,60 @@ GET http://localhost:3000/publicaciones?q=proyecto&categoria=Desarrollo+web&_sor
 En un `GET` los criterios van en la URL y no hay cuerpo. La respuesta es JSON (una lista de publicaciones) y se lee con `response.json()`. Al crear una publicación, la URL es `/publicaciones`; el cuerpo viaja como JSON con la cabecera `Content-Type: application/json`, por ejemplo `{"usuarioId":1,"title":"Idea nueva","categoria":"idea","content":"...","fecha":"2026-12-08T10:00:00.000Z","likes":0}`. json-server responde con el objeto creado en JSON e incorpora su `id`.
 
 La ayuda sigue otro formato: `fetch("./ayuda.txt", { method: "GET" })` obtiene texto plano y la interfaz lo muestra con `await respuesta.text()`, no con `response.json()`.
+
+# 8. Hito 4 — SPA y aplicación completa
+
+En este hito la aplicación pasa de varias páginas HTML a una SPA y se completan todas las vistas del mapa de pantallas: cada sección existe, funciona dentro de la SPA y no quedan enlaces ni botones sin acción en las vistas de la aplicación.
+
+### Backlog actualizado
+
+- [x] Convertir la aplicación multipágina en una SPA con un único `CoWorkersAplication/index.html`.
+- [x] Enrutador propio según la URL, con estado en memoria compartido entre vistas.
+- [x] Capa de acceso a la API reorganizada con orientación a objetos: clase base `RecursoApi` con el CRUD común y una subclase por colección en `almacen.js`.
+- [x] Separado el antiguo `validacion.js` (casi mil líneas con tres formularios) en módulos independientes por formulario —`formulario-login.js`, `formulario-registro.js` y `formulario-publicacion.js`— para cumplir la modularidad: cada archivo contiene solo la validación y el comportamiento de su formulario.
+- [x] F08 — Descubrimiento de proyectos, con detalle, creación, edición y borrado.
+- [x] F09 — Interacción con publicaciones: me gusta y comentarios.
+- [x] F10 — Mensajería completa entre usuarios.
+- [x] F11 — Notificaciones derivadas de la actividad real.
+- [x] F12 — Configuración de la cuenta guardada en la API.
+- [x] Perfiles propio y público, búsqueda en el feed, en proyectos y en conversaciones, y sesión con redirección al login en las vistas protegidas.
+
+La aplicación es ahora una SPA: hay un único `CoWorkersAplication/index.html` con todas las vistas. Las antiguas páginas (`login.html`, `profile.html`, `post.html`, etc.) se han sustituido por vistas de ese documento; `componentes.html` se mantiene como catálogo de estilos fuera de la aplicación.
+
+### Cómo funciona la SPA
+
+El enrutador de `js/enrutador.js` decide qué vista mostrar según el hash de la URL. Al navegar no se recarga la página: el estado (sesión, caché de usuarios y publicaciones y lo ya escrito en los formularios) permanece en memoria, y la dirección refleja siempre la vista actual, así que recargar o pegar la dirección vuelve a la misma vista. Se ha elegido el formato con hash (`#/perfil`) porque no llega al servidor y funciona al recargar con Live Server y GitHub Pages sin configuración adicional.
+
+### Mapa de rutas
+
+| Ruta | Vista | ¿Exige sesión? |
+|---|---|---|
+| `#/` | Feed de publicaciones (admite `#/?q=término`) | No |
+| `#/publicacion/:id` | Detalle de una publicación | No |
+| `#/proyectos` | Listado de proyectos | No |
+| `#/login` | Inicio de sesión | No |
+| `#/registro` | Crear cuenta | No |
+| `#/perfil` | Mi perfil | Sí |
+| `#/perfil/editar` | Editar perfil (mismo formulario que el registro) | Sí |
+| `#/publicaciones/nueva` | Crear publicación | Sí |
+| `#/publicacion/:id/editar` | Editar publicación | Sí |
+| `#/proyecto/:id` | Detalle de un proyecto | No |
+| `#/proyectos/nuevo` | Crear proyecto | Sí |
+| `#/proyecto/:id/editar` | Editar proyecto | Sí |
+| `#/usuario/:id` | Perfil público de otra persona | No |
+| `#/mensajes` | Chats (abre la conversación más reciente) | Sí |
+| `#/mensajes/:usuarioId` | Conversación con una persona | Sí |
+| `#/ajustes` | Configuración | Sí |
+
+Si se abre una ruta protegida sin sesión, el enrutador redirige a `#/login?next=<ruta pedida>` y, tras iniciar sesión, navega a ese destino. Con sesión, `#/login` redirige al destino pendiente o al feed, y `#/registro` pasa a `#/perfil/editar`. Una ruta que no coincide con ninguna definición muestra la vista «Página no encontrada». El estado de la sesión vive en `js/estado.js` (en memoria, con respaldo en `sessionStorage` para sobrevivir a una recarga) y lo consumen `sesion.js`, `formulario-login.js`, `formulario-registro.js`, `formulario-publicacion.js` y `main.js` a través de las funciones `inicializar*`/`preparar*`/`cargar*`, que se ejecutan al entrar en cada vista en lugar de una sola vez al cargar una página.
+
+### Funcionalidad completa
+
+Todas las vistas del mapa de pantallas están implementadas contra la API y ningún control queda sin acción:
+
+- **Feed y detalle:** publicaciones reales con búsqueda (`#/?q=…`), me gusta con sesión que suma/resta en la API y se recuerda en memoria (`js/interacciones.js`), autor enlazado a su perfil público y comentarios reales (`js/comentarios.js`): leer, publicar con sesión y borrar los propios. Sin sesión, comentar y dar me gusta llevan al login conservando el destino.
+- **Proyectos:** listado real con buscador y filtro por categoría, detalle (`#/proyecto/:id`) con contacto al autor o, si es tuyo, edición y borrado; formulario de creación/edición con validación e imagen (`js/proyectos.js`).
+- **Mensajería:** conversaciones reales (`remitenteId`/`destinatarioId`/`contenido`/`leido` en la colección `mensajes`), apertura por ruta `#/mensajes/:usuarioId`, marcado como leído al abrir, envío con el botón o con Enter, filtros Todos/No leídos, buscador de conversaciones y selector de «Nueva conversación» (`js/mensajes.js`). Desde un proyecto o un perfil público se puede ir directo al chat con su autor.
+- **Perfiles:** el propio (`#/perfil`) muestra correo, teléfono, descripción, habilidades (se editan en el formulario de registro/edición de perfil), publicaciones y proyectos reales con sus contadores; el de otra persona (`#/usuario/:id`, `js/usuario.js`) muestra lo mismo en público y respeta la preferencia de visibilidad privada de Ajustes.
+- **Ajustes:** carga y guarda nombre, correo y preferencias (notificaciones, perfil público y descubrimiento) en el usuario; cerrar sesión y eliminar la cuenta —con todo su contenido— están operativos (`js/ajustes.js`). Como el login simulado no usa contraseñas, se retiraron los campos de contraseña y doble factor en lugar de dejarlos sin efecto.
+- **Paneles laterales:** notificaciones derivadas de la actividad real (comentarios en tus publicaciones y mensajes sin leer, enlazadas a su vista) y últimos chats, en `js/paneles.js`; se desactivan si la preferencia de notificaciones de la app está apagada en Ajustes.

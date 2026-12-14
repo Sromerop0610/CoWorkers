@@ -74,6 +74,15 @@ body > main > aside:first-child > section:first-child {
   text-align: center;
 }
 
+.profile a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile a:hover {
+  text-decoration: underline;
+}
+
 .profile h2,
 body > main > aside:first-child > section:first-child h2 {
   font-size: var(--tamano-de-fuente-16);
@@ -215,6 +224,13 @@ body > main > aside:first-child > nav[aria-label="Navegación principal"] a[aria
 .feed-navigation a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+
+/* Vistas de autenticación sin barras laterales: el contenido se centra. */
+.main-container[data-layout-vista="auth"] > .register-container {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: min(100%, 46.5rem);
 }
 
 /* Página de componentes: muestra cada modo forzando su esquema de color. */

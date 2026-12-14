@@ -104,6 +104,11 @@ form#publication-form > fieldset:not([hidden]) > legend label {
   font-weight: inherit;
 }
 
+.image-preview {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 form#publication-form > fieldset > .error-message,
 form#publication-form > fieldset > .character-counter {
   display: block;
